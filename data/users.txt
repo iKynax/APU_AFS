@@ -1,0 +1,6 @@
+A001,admin,pass123,Admin Name,Male,admin@apu.edu.my,0123456789,35,Administrator
+AL001,leader,pass123,Prof. Leader,Female,leader@apu.edu.my,0129876543,45,AcademicLeader
+L001,lecturer,pass123,Dr. Smith,Male,smith@apu.edu.my,0111A001,admin,pass123,Admin Name,Male,admin@apu.edu.my,0123456789,35,Administrator
+AL001,leader,pass123,Prof. Leader,Female,leader@apu.edu.my,0129876543,45,AcademicLeader
+L001,lecturer,pass123,Dr. Smith,Male,smith@apu.edu.my,0111111111,40,Lecturer,NONE
+S001,student,pass123,John Doe,Male,john@student.apu.edu.my,0199999999,20,Student,NONE
