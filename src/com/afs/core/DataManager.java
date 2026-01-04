@@ -16,6 +16,7 @@ public class DataManager {
     public static final String RESULTS_FILE = "APU_AFS/data/results.txt";
     public static final String GRADING_SCALE_FILE = "APU_AFS/data/grading_scale.txt";
     public static final String LOG_FILE = "APU_AFS/data/activity_log.txt";
+    public static final String SUPERVISION_FILE = "APU_AFS/data/supervision.txt"; // NEW
 
     // --- Generic File Operations ---
 

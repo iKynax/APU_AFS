@@ -23,7 +23,7 @@ public abstract class User {
         this.role = role;
     }
 
-    // Getters
+    // --- Getters ---
     public String getId() { return id; }
     public String getUsername() { return username; }
     public String getPassword() { return password; }
@@ -33,6 +33,17 @@ public abstract class User {
     public String getPhone() { return phone; }
     public int getAge() { return age; }
     public String getRole() { return role; }
+
+    // --- Setters (Added to fix errors) ---
+    public void setId(String id) { this.id = id; }
+    public void setUsername(String username) { this.username = username; }
+    public void setPassword(String password) { this.password = password; }
+    public void setName(String name) { this.name = name; }
+    public void setGender(String gender) { this.gender = gender; }
+    public void setEmail(String email) { this.email = email; }
+    public void setPhone(String phone) { this.phone = phone; }
+    public void setAge(int age) { this.age = age; }
+    public void setRole(String role) { this.role = role; }
 
     // Abstract method for CSV
     @Override

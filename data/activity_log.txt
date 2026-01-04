@@ -1,2 +1,13 @@
 2026-01-05 00:46:53 | UserID: A001 | Action: User logged in
 2026-01-05 01:13:40 | UserID: A001 | Action: User logged in
+2026-01-05 01:24:29 | UserID: AL001 | Action: User logged in
+2026-01-05 01:30:11 | UserID: A001 | Action: User logged in
+2026-01-05 01:33:14 | UserID: A001 | Action: User logged in
+2026-01-05 01:36:41 | UserID: A001 | Action: User logged in
+2026-01-05 01:37:08 | UserID: AL001 | Action: User logged in
+2026-01-05 01:46:27 | UserID: L001 | Action: User logged in
+2026-01-05 01:46:57 | UserID: L001 | Action: User logged in
+2026-01-05 01:47:02 | UserID: L001 | Action: User logged in
+2026-01-05 01:48:58 | UserID: L001 | Action: User logged in
+2026-01-05 01:55:12 | UserID: S001 | Action: User logged in
+2026-01-05 02:01:11 | UserID: A4651 | Action: User logged in

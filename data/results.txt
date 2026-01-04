@@ -1,0 +1,5 @@
+S001,CS101,Quiz 1,85,A,Good job
+S002,CS101,Quiz 1,45,F,Needs improvement
+S001,CS102,Exam,90,A+,Excellent
+S003,CS101,Quiz 1,60,B,Average
+S002,CS102,Exam,75,A,Well done
