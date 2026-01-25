@@ -3,9 +3,11 @@ AL001,leader,pass123,Prof. Leader,Female,leader@apu.edu.my,0129876543,45,Academi
 A001,admin,pass123,Admin Name,Male,admin@apu.edu.my,0123456789,35,Administrator,NONE
 AL001,leader,pass123,Prof. Leader,Female,leader@apu.edu.my,0129876543,45,AcademicLeader,NONE
 A4651,lol,lol,lol,Male,lol,lol,67,Administrator,NONE
-S001,student,pass123,John Doe2,Male,john@student.apu.edu.my,0199999999,21,Student,NONE
+S001,student,pass123,John Doe2,Male,john@student.apu.edu.my,0199999999,21,Student,CL001;CL002;CL003
 A6173,12312,123,123,Male,123,123,123,Administrator,NONE
-L001,lecturer,pass123,Dr. Smith,Male,smith@apu.edu.my,0111111111,45,Lecturer,NONE
+L001,lecturer,pass123,Dr. Smith,Male,smith@apu.edu.my,0111111111,45,Lecturer,M003
 A6174,leaders,pass123,leader,Male,lol@gmail.com,0103334444,17,Administrator,NONE
 L002,LEct2,123123,Lect2,Female,lect2@gmail.com,0102223333,22,Lecturer,NONE
-AL002,Leader2,Leader2,Leader Two,Male,leader2@gmail.com,0102223334,19,AcademicLeader,NONE
+AL002,Leader2,Leader2,Leader Twos,Male,leader2@gmail.com,0102223334,19,AcademicLeader,NONE
+S4164,student,pass123,student 1,Male,student@gmail.com,01022211333,20,Student,NONE
+S2869,student1,pass123,adadad,Male,adadad@gmail.com,01023312222,19,Student,CL001

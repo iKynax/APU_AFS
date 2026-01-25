@@ -3,3 +3,4 @@ S002,CS101,Quiz 1,45,F,Needs improvement
 S001,CS102,Exam,90,A+,Excellent
 S003,CS101,Quiz 1,60,B,Average
 S002,CS102,Exam,75,A,Well done
+S001,M003,AS_TEST_02,35,A,lol

@@ -1,2 +1,4 @@
-M001,Testing,AL001
-CS101,Java Programming,AL001
+M001,Java Programming,Advanced OOP concepts,AL001
+M002,Web Development,HTML CSS JS React,AL001
+M003,Database Systems,SQL and NoSQL,AL002
+M004,Cloud Computing,AWS and Azure services,AL002
