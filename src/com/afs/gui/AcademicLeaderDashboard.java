@@ -336,11 +336,11 @@ public class AcademicLeaderDashboard extends JFrame {
         contentPanel.setBackground(new Color(245, 245, 245));
         contentPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         
-        // 1. Compile Data
+        // 1. Compile Data - Updated to use DataManager constants - Updated to use DataManager constants
         List<String[]> results = DataManager.readData(DataManager.RESULTS_FILE);
         List<String[]> assessments = DataManager.readData(DataManager.ASSESSMENTS_FILE);
-        List<String[]> comments = DataManager.readData("APU_AFS/data/comments.txt");
-        List<String[]> submissions = DataManager.readData("APU_AFS/data/submissions.txt");
+        List<String[]> comments = DataManager.readData(DataManager.COMMENTS_FILE);
+        List<String[]> submissions = DataManager.readData(DataManager.SUBMISSIONS_FILE);
         List<String[]> users = DataManager.readData(DataManager.USERS_FILE);
         
         // Advanced Metrics Calculation

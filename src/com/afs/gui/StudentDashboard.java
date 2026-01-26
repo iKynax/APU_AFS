@@ -19,8 +19,10 @@ import java.util.stream.Collectors;
 public class StudentDashboard extends JFrame {
     private Student student;
     private JTabbedPane tabbedPane;
-    private static final String COMMENTS_FILE = "APU_AFS/data/comments.txt";
-    private static final String SUBMISSIONS_FILE = "APU_AFS/data/submissions.txt";
+    
+    // UPDATED: Used centralized constants to ensure path resolution works
+    private static final String COMMENTS_FILE = DataManager.COMMENTS_FILE;
+    private static final String SUBMISSIONS_FILE = DataManager.SUBMISSIONS_FILE;
 
     // Theme Color
     private static final Color THEME_COLOR = new Color(255, 140, 0); // Dark Orange
@@ -79,8 +81,8 @@ public class StudentDashboard extends JFrame {
 
         add(tabbedPane, BorderLayout.CENTER);
         
-        // Ensure submission file exists
-        createFileIfNotExists(SUBMISSIONS_FILE);
+        // Ensure submission file exists (using DataManager logic essentially)
+        // Removed explicit createFileIfNotExists as DataManager.appendData handles folder creation now
         
         setVisible(true);
     }

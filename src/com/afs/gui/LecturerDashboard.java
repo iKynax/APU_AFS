@@ -1132,7 +1132,7 @@ public class LecturerDashboard extends JFrame {
     }
 
     private void refreshFeedbackList() {
-        feedbackMasterList = DataManager.readData("APU_AFS/data/comments.txt");
+        feedbackMasterList = DataManager.readData(DataManager.COMMENTS_FILE);
     }
 
     private void updateFeedbackTable() {
@@ -1168,16 +1168,17 @@ public class LecturerDashboard extends JFrame {
     }
 
     private void updateCommentReply(String sid, String comment, String reply) {
-        List<String[]> all = DataManager.readData("APU_AFS/data/comments.txt");
+        List<String[]> all = DataManager.readData(DataManager.COMMENTS_FILE);
         List<String> newLines = new ArrayList<>();
         for(String[] c : all) {
-            if(c.length >= 3 && c[0].equals(lecturer.getId()) && c[1].equals(sid) && c[2].equals(comment)) {
-                newLines.add(c[0] + "," + c[1] + "," + c[2] + "," + reply);
-            } else {
+             // Criteria: LecturerID, StudentID, Comment Text
+            boolean match = (c.length >= 3 && c[0].equals(lecturer.getId()) && c[1].equals(sid) && c[2].equals(comment));
+            
+            if(!match) {
                 newLines.add(String.join(",", c));
             }
         }
-        DataManager.overwriteFile("APU_AFS/data/comments.txt", newLines);
+        DataManager.overwriteFile(DataManager.COMMENTS_FILE, newLines);
     }
 
     private void showStudentDetailsDialog(String studentId) {
@@ -1201,7 +1202,7 @@ public class LecturerDashboard extends JFrame {
     }
 
     private void deleteFeedback(String sid, String comment) {
-        List<String[]> all = DataManager.readData("APU_AFS/data/comments.txt");
+        List<String[]> all = DataManager.readData(DataManager.COMMENTS_FILE);
         List<String> newLines = new ArrayList<>();
         
         for(String[] c : all) {
@@ -1212,7 +1213,7 @@ public class LecturerDashboard extends JFrame {
                 newLines.add(String.join(",", c));
             }
         }
-        DataManager.overwriteFile("APU_AFS/data/comments.txt", newLines);
+        DataManager.overwriteFile(DataManager.COMMENTS_FILE, newLines);
     }
     
     private void openEditAssessmentDialog(String id) {

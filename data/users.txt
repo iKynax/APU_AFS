@@ -11,3 +11,4 @@ L002,LEct2,123123,Lect2,Female,lect2@gmail.com,0102223333,22,Lecturer,NONE
 AL002,Leader2,Leader2,Leader Twos,Male,leader2@gmail.com,0102223334,19,AcademicLeader,NONE
 S4164,student,pass123,student 1,Male,student@gmail.com,01022211333,20,Student,NONE
 S2869,student1,pass123,adadad,Male,adadad@gmail.com,01023312222,19,Student,CL001
+S8847,student3,pass123,student three,Male,student3@gmail.com,0102223413,21,Student,NONE
