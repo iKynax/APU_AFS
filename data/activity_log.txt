@@ -105,3 +105,5 @@
 2026-01-26 11:05:01 | UserID: A001 | Action: User logged in
 2026-01-26 11:22:03 | UserID: S001 | Action: User logged in
 2026-01-26 11:23:25 | UserID: A001 | Action: User logged in
+2026-01-26 11:31:59 | UserID: L001 | Action: User logged in
+2026-01-26 11:39:00 | UserID: L001 | Action: User logged in

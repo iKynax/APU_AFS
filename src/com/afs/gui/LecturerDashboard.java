@@ -467,7 +467,8 @@ public class LecturerDashboard extends JFrame {
 
             int confirm = JOptionPane.showConfirmDialog(this, "Toggle submission status for " + sName + "?", "Confirm", JOptionPane.YES_NO_OPTION);
             if(confirm == JOptionPane.YES_OPTION) {
-                List<String[]> subs = DataManager.readData("APU_AFS/data/submissions.txt");
+                // FIXED: Use centralized path constant
+                List<String[]> subs = DataManager.readData(DataManager.SUBMISSIONS_FILE);
                 List<String> newSubs = new ArrayList<>();
                 boolean found = false;
 
@@ -483,7 +484,8 @@ public class LecturerDashboard extends JFrame {
                     newSubs.add(assessID + "," + sid + "," + LocalDate.now() + ",Submitted");
                 }
                 
-                DataManager.overwriteFile("APU_AFS/data/submissions.txt", newSubs);
+                // FIXED: Use centralized path constant
+                DataManager.overwriteFile(DataManager.SUBMISSIONS_FILE, newSubs);
                 loadGradingData(modID, assessID);
             }
         });
@@ -511,7 +513,8 @@ public class LecturerDashboard extends JFrame {
         // Helper to reload Left List
         Runnable loadList = () -> {
             studentListModel.setRowCount(0);
-            List<String[]> comments = DataManager.readData("APU_AFS/data/comments.txt");
+            // FIXED: Use centralized path constant
+            List<String[]> comments = DataManager.readData(DataManager.COMMENTS_FILE);
             List<String[]> users = DataManager.readData(DataManager.USERS_FILE);
             
             // Map: StudentID -> {Total, Pending}
@@ -601,7 +604,8 @@ public class LecturerDashboard extends JFrame {
         loadChatRef[0] = (sidObj) -> {
             String sid = (String) sidObj;
             bubbleContainer.removeAll();
-            List<String[]> comments = DataManager.readData("APU_AFS/data/comments.txt");
+            // FIXED: Use centralized path constant
+            List<String[]> comments = DataManager.readData(DataManager.COMMENTS_FILE);
             
             boolean hasMsg = false;
             for(String[] c : comments) {
@@ -976,7 +980,8 @@ public class LecturerDashboard extends JFrame {
         String q = (currentAssessSearch != null) ? currentAssessSearch.toLowerCase() : "";
         List<String[]> filtered = new ArrayList<>();
 
-        List<String[]> allClasses = DataManager.readData("APU_AFS/data/classes.txt");
+        // FIXED: Use centralized path constant
+        List<String[]> allClasses = DataManager.readData(DataManager.CLASSES_FILE);
         List<String> myModules = lecturer.getAssignedModuleIDs();
 
         for(String[] a : assessmentList) {
@@ -1051,7 +1056,8 @@ public class LecturerDashboard extends JFrame {
 
     private void syncClassDropdown(String modCode, JComboBox<String> clsBox) {
         clsBox.removeAllItems();
-        List<String[]> allClasses = DataManager.readData("APU_AFS/data/classes.txt");
+        // FIXED: Use centralized path constant
+        List<String[]> allClasses = DataManager.readData(DataManager.CLASSES_FILE);
         boolean found = false;
         for(String[] c : allClasses) {
             if(c.length >= 2 && c[1].equals(modCode)) {
@@ -1073,11 +1079,13 @@ public class LecturerDashboard extends JFrame {
         if(modCode == null) return;
 
         List<String> classesForMod = new ArrayList<>();
-        List<String[]> allClass = DataManager.readData("APU_AFS/data/classes.txt");
+        // FIXED: Use centralized path constant
+        List<String[]> allClass = DataManager.readData(DataManager.CLASSES_FILE);
         for(String[] c : allClass) if(c.length >= 2 && c[1].equals(modCode)) classesForMod.add(c[0]);
 
         List<String[]> users = DataManager.readData(DataManager.USERS_FILE);
-        List<String[]> submissions = DataManager.readData("APU_AFS/data/submissions.txt"); 
+        // FIXED: Use centralized path constant
+        List<String[]> submissions = DataManager.readData(DataManager.SUBMISSIONS_FILE); 
         List<String[]> results = DataManager.readData(DataManager.RESULTS_FILE);
 
         for(String[] u : users) {
@@ -1132,6 +1140,7 @@ public class LecturerDashboard extends JFrame {
     }
 
     private void refreshFeedbackList() {
+        // FIXED: Use centralized path constant
         feedbackMasterList = DataManager.readData(DataManager.COMMENTS_FILE);
     }
 
@@ -1168,6 +1177,7 @@ public class LecturerDashboard extends JFrame {
     }
 
     private void updateCommentReply(String sid, String comment, String reply) {
+        // FIXED: Use centralized path constant
         List<String[]> all = DataManager.readData(DataManager.COMMENTS_FILE);
         List<String> newLines = new ArrayList<>();
         for(String[] c : all) {
@@ -1178,6 +1188,8 @@ public class LecturerDashboard extends JFrame {
                 newLines.add(String.join(",", c));
             }
         }
+        newLines.add(lecturer.getId() + "," + sid + "," + comment + "," + reply);
+        // FIXED: Use centralized path constant
         DataManager.overwriteFile(DataManager.COMMENTS_FILE, newLines);
     }
 
@@ -1202,6 +1214,7 @@ public class LecturerDashboard extends JFrame {
     }
 
     private void deleteFeedback(String sid, String comment) {
+        // FIXED: Use centralized path constant
         List<String[]> all = DataManager.readData(DataManager.COMMENTS_FILE);
         List<String> newLines = new ArrayList<>();
         
@@ -1213,6 +1226,7 @@ public class LecturerDashboard extends JFrame {
                 newLines.add(String.join(",", c));
             }
         }
+        // FIXED: Use centralized path constant
         DataManager.overwriteFile(DataManager.COMMENTS_FILE, newLines);
     }
     
