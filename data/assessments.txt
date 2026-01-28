@@ -5,4 +5,8 @@ AS004,M003,SQL Test,Quiz,20,L002
 AS005,M003,Database Quiz,Quiz,40,L001
 AS006,M003,Database Assignment,Assignment,50,L001
 AS_TEST_01,M003,Final SQL Exam (Pending Case),Final Exam,100,L001
-AS_TEST_02,M003,Database Lab 1 (Submitted Case),Assignment,50,L001
+AS_TEST_02,M003,Database Lab 1 (Submitted Case),Assignment,50,L001AS007,M003,adad,Final Exam,100,L001
+AS007,M003,adadad,Assignment,100,L001
+AS008,M003,adadad,Final Exam,100,L001
+AS009,M003,raaaa,Final Exam,50,L001
+AS010,M003,quizzy,Quiz,60,L001

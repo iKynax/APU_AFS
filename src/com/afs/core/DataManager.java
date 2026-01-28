@@ -70,9 +70,26 @@ public class DataManager {
             file.getParentFile().mkdirs();
         }
 
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(file, true))) {
-            bw.write(dataLine);
-            bw.newLine();
+        try {
+            // Check if file has content and doesn't end with a newline
+            boolean needsNewline = false;
+            if (file.exists() && file.length() > 0) {
+                try (RandomAccessFile raf = new RandomAccessFile(file, "r")) {
+                    raf.seek(file.length() - 1);
+                    int lastByte = raf.read();
+                    if (lastByte != '\n' && lastByte != '\r') {
+                        needsNewline = true;
+                    }
+                }
+            }
+
+            try (BufferedWriter bw = new BufferedWriter(new FileWriter(file, true))) {
+                if (needsNewline) {
+                    bw.newLine();
+                }
+                bw.write(dataLine);
+                bw.newLine();
+            }
         } catch (IOException e) {
             e.printStackTrace();
         }
