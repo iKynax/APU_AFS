@@ -85,7 +85,7 @@ package "com.afs.model" {
     +password: String
     +name: String
     +gender: String
-    +email: String
+    +email: Stringy
     +phone: String
     +age: int
   }
