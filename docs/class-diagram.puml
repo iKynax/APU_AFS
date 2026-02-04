@@ -1,6 +1,7 @@
 @startuml
-' APU Assessment Feedback System (AFS) - Model Class Diagram Only
+' APU Assessment Feedback System (AFS) - Model Class Diagram
 ' Generated: 2026-02-04
+' Classes: 13 (com.afs.model only, GUI excluded)
 
 skinparam shadowing false
 skinparam classAttributeIconSize 0
@@ -8,6 +9,10 @@ skinparam packageStyle rectangle
 hide circle
 
 package "com.afs.model" {
+
+  ' ============================================
+  ' USER HIERARCHY (Generalization)
+  ' ============================================
   abstract class User <<abstract>> {
     #id: String
     #username: String
@@ -18,124 +23,211 @@ package "com.afs.model" {
     #phone: String
     #age: int
     #role: String
-
-    +User(id: String, username: String, password: String, name: String, gender: String, email: String, phone: String, age: int, role: String)
-
-    +getId(): String
-    +getUsername(): String
-    +getPassword(): String
-    +getName(): String
-    +getGender(): String
-    +getEmail(): String
-    +getPhone(): String
-    +getAge(): int
-    +getRole(): String
-
-    +setId(id: String): void
-    +setUsername(username: String): void
-    +setPassword(password: String): void
-    +setName(name: String): void
-    +setGender(gender: String): void
-    +setEmail(email: String): void
-    +setPhone(phone: String): void
-    +setAge(age: int): void
-    +setRole(role: String): void
-
+    --
+    +User(id, username, password, name, gender, email, phone, age, role)
+    +getters/setters
     {abstract} +toString(): String
   }
 
   class Student {
     -enrolledClassIDs: List<String>
-    +Student(id: String, username: String, password: String, name: String, gender: String, email: String, phone: String, age: int)
+    --
+    +Student(id, username, password, name, gender, email, phone, age)
     +getEnrolledClassIDs(): List<String>
-    +setEnrolledClassIDs(enrolledClassIDs: List<String>): void
+    +setEnrolledClassIDs(enrolledClassIDs): void
     +toString(): String
-    {static} +fromCSV(csvLine: String): Student
+    {static} +fromCSV(csvLine): Student
   }
 
   class Lecturer {
     -assignedModuleIDs: List<String>
-    +Lecturer(id: String, username: String, password: String, name: String, gender: String, email: String, phone: String, age: int)
+    --
+    +Lecturer(id, username, password, name, gender, email, phone, age)
     +getAssignedModuleIDs(): List<String>
-    +setAssignedModuleIDs(assignedModuleIDs: List<String>): void
+    +setAssignedModuleIDs(assignedModuleIDs): void
     +toString(): String
-    {static} +fromCSV(csvLine: String): Lecturer
+    {static} +fromCSV(csvLine): Lecturer
   }
 
   class Administrator {
-    +Administrator(id: String, username: String, password: String, name: String, gender: String, email: String, phone: String, age: int)
+    --
+    +Administrator(id, username, password, name, gender, email, phone, age)
     +toString(): String
-    {static} +fromCSV(csvLine: String): Administrator
+    {static} +fromCSV(csvLine): Administrator
   }
 
   class AcademicLeader {
-    +AcademicLeader(id: String, username: String, password: String, name: String, gender: String, email: String, phone: String, age: int)
+    --
+    +AcademicLeader(id, username, password, name, gender, email, phone, age)
     +toString(): String
-    {static} +fromCSV(csvLine: String): AcademicLeader
+    {static} +fromCSV(csvLine): AcademicLeader
   }
 
+  ' Generalization
   User <|-- Student
   User <|-- Lecturer
   User <|-- Administrator
   User <|-- AcademicLeader
 
-  ' --- Requirement-level domain concepts (not currently implemented as Java classes) ---
-  class ProfileAccount <<concept>> {
-    +username: String
-    +password: String
-    +name: String
-    +gender: String
-    +email: Stringy
-    +phone: String
-    +age: int
+  ' ============================================
+  ' ACADEMIC ENTITIES
+  ' ============================================
+  class CourseModule {
+    -moduleCode: String
+    -name: String
+    -description: String
+    -creatorId: String
+    --
+    +CourseModule(moduleCode, name, description, creatorId)
+    +getters/setters
+    +toCSV(): String
+    {static} +fromCSV(csvLine): CourseModule
   }
 
-  class Module <<concept>> {
-    +moduleCode: String
-    +moduleName: String
-    +description: String
+  class ClassGroup {
+    -classCode: String
+    -moduleCode: String
+    --
+    +ClassGroup(classCode, moduleCode)
+    +getters/setters
+    +toCSV(): String
+    {static} +fromCSV(csvLine): ClassGroup
   }
 
-  class ClassGroup <<concept>> {
-    +classCode: String
+  class Assessment {
+    -assessmentId: String
+    -moduleCode: String
+    -name: String
+    -type: String
+    -maxMarks: double
+    -creatorId: String
+    --
+    +Assessment(assessmentId, moduleCode, name, type, maxMarks, creatorId)
+    +getters/setters
+    +isMajorAssessment(): boolean
+    +toCSV(): String
+    {static} +fromCSV(csvLine): Assessment
   }
 
-  class AnalysedReport <<concept>> {
-    +reportId: String
-    +generatedAt: String
+  ' ============================================
+  ' GRADING & RESULTS
+  ' ============================================
+  class GradeRange {
+    -gradeLetter: String
+    -minMarks: double
+    -maxMarks: double
+    --
+    +GradeRange(gradeLetter, minMarks, maxMarks)
+    +getters/setters
+    +isInRange(marks): boolean
+    +getRangeDisplay(): String
+    +toCSV(): String
+    {static} +fromCSV(csvLine): GradeRange
   }
 
-  class GradingSystem <<concept>> {
-    +updateScale(): void
+  class Result {
+    -studentId: String
+    -moduleCode: String
+    -assessmentId: String
+    -marks: double
+    -grade: String
+    -feedback: String
+    --
+    +Result(studentId, moduleCode, assessmentId, marks, grade, feedback)
+    +getters/setters
+    +isPassing(): boolean
+    +hasFeedback(): boolean
+    +toCSV(): String
+    {static} +fromCSV(csvLine): Result
   }
 
-  class GradeRule <<concept>> {
-    +grade: String
-    +minPercent: double
-    +maxPercent: double
+  class Submission {
+    -assessmentId: String
+    -studentId: String
+    -submissionDate: LocalDate
+    -status: String
+    --
+    +Submission(assessmentId, studentId, submissionDate, status)
+    +getters/setters
+    +isSubmitted(): boolean
+    +toCSV(): String
+    {static} +fromCSV(csvLine): Submission
   }
 
-  ' --- Relationships requested ---
-  ' Composition: profile data belongs to (and lives with) the account
-  User "1" *-- "1" ProfileAccount : profile
+  ' ============================================
+  ' COMMUNICATION & SUPERVISION
+  ' ============================================
+  class Feedback {
+    -lecturerId: String
+    -studentId: String
+    -comment: String
+    -reply: String
+    --
+    +Feedback(lecturerId, studentId, comment, reply)
+    +getters/setters
+    +hasReply(): boolean
+    +isPending(): boolean
+    +toCSV(): String
+    {static} +fromCSV(csvLine): Feedback
+  }
 
-  ' Aggregation: leader manages many lecturers/modules and produces reports
-  AcademicLeader "1" o-- "3..*" Lecturer : supervises
-  AcademicLeader "1" o-- "3..*" Module : manages
-  AcademicLeader "1" *-- "5..*" AnalysedReport : produces
+  class Supervision {
+    -academicLeaderId: String
+    -lecturerId: String
+    --
+    +Supervision(academicLeaderId, lecturerId)
+    +getters/setters
+    +toCSV(): String
+    {static} +fromCSV(csvLine): Supervision
+  }
 
-  ' Association: one module is allocated to one lecturer
-  Lecturer "1" -- "1" Module : allocated
+  ' ============================================
+  ' RELATIONSHIPS
+  ' ============================================
 
-  ' Association: a module may have one class or no class
-  Module "1" -- "0..1" ClassGroup : has
+  ' --- Aggregation: AcademicLeader supervises Lecturers (1 to many) ---
+  AcademicLeader "1" o-- "3..*" Lecturer : supervises via Supervision
 
-  ' Association (many-to-many): one class has many students; one student has many classes
+  ' --- Association class for supervision ---
+  (AcademicLeader, Lecturer) .. Supervision
+
+  ' --- Aggregation: AcademicLeader manages Modules (1 to many) ---
+  AcademicLeader "1" o-- "3..*" CourseModule : manages
+
+  ' --- Association: Lecturer allocated to Module (1 to 1) ---
+  Lecturer "1" -- "1" CourseModule : allocated
+
+  ' --- Composition: Module has ClassGroup (1 to 0..1) ---
+  CourseModule "1" *-- "0..1" ClassGroup : contains
+
+  ' --- Association: ClassGroup <-> Student (many to many) ---
   ClassGroup "0..*" -- "0..*" Student : enrollment
 
-  ' Aggregation + composition for grading system (single system, rules updateable)
-  Administrator "1" o-- "1" GradingSystem : manages
-  GradingSystem "1" *-- "1..*" GradeRule : scale
+  ' --- Composition: Module contains Assessments ---
+  CourseModule "1" *-- "0..*" Assessment : has
+
+  ' --- Lecturer creates Assessments ---
+  Lecturer "1" -- "0..*" Assessment : creates
+
+  ' --- Composition: Student submits Submissions ---
+  Student "1" *-- "0..*" Submission : submits
+
+  ' --- Association: Submission for Assessment ---
+  Submission "0..*" -- "1" Assessment : for
+
+  ' --- Composition: Student has Results ---
+  Student "1" *-- "0..*" Result : receives
+
+  ' --- Association: Result for Assessment ---
+  Result "0..*" -- "1" Assessment : for
+
+  ' --- Association: Feedback between Lecturer and Student ---
+  Lecturer "1" -- "0..*" Feedback : replies
+  Student "1" -- "0..*" Feedback : sends
+
+  ' --- Aggregation: Administrator manages grading scale ---
+  Administrator "1" o-- "1..*" GradeRange : manages grading scale
+
 }
 
 @enduml
