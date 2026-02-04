@@ -1,0 +1,74 @@
+<mxfile host="app.diagrams.net" modified="2026-02-04T00:00:00.000Z" agent="GitHub Copilot" version="24.7.17" type="device">
+  <diagram id="apu-afs-domain" name="Domain Class Diagram">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Header -->
+        <mxCell id="hdr" value="APU_AFS Domain Class Diagram (Conceptual Relationships)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#5F6368;fontStyle=1;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="1520" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Model classes (existing) -->
+        <mxCell id="user" value="&lt;b&gt;&lt;&lt;abstract&gt;&gt; User&lt;/b&gt;&lt;br/&gt;--------------------&lt;br/&gt;# id: String&lt;br/&gt;# username: String&lt;br/&gt;# password: String&lt;br/&gt;# name: String&lt;br/&gt;# gender: String&lt;br/&gt;# email: String&lt;br/&gt;# phone: String&lt;br/&gt;# age: int&lt;br/&gt;# role: String" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A73E8;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="520" height="210" as="geometry" />
+        </mxCell>
+
+        <mxCell id="student" value="&lt;b&gt;Student&lt;/b&gt;&lt;br/&gt;--------------------&lt;br/&gt;- enrolledClassIDs: List&lt;String&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A73E8;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="250" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lecturer" value="&lt;b&gt;Lecturer&lt;/b&gt;&lt;br/&gt;--------------------&lt;br/&gt;- assignedModuleIDs: List&lt;String&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A73E8;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="310" y="360" width="250" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="admin" value="&lt;b&gt;Administrator&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A73E8;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="510" width="250" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="leader" value="&lt;b&gt;AcademicLeader&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A73E8;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="310" y="510" width="250" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Conceptual domain entities -->
+        <mxCell id="module" value="&lt;b&gt;&lt;&lt;concept&gt;&gt; Module&lt;/b&gt;&lt;br/&gt;--------------------&lt;br/&gt;+ moduleCode: String&lt;br/&gt;+ moduleName: String&lt;br/&gt;+ description: String" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#188038;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="650" y="120" width="420" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cls" value="&lt;b&gt;&lt;&lt;concept&gt;&gt; Class&lt;/b&gt;&lt;br/&gt;--------------------&lt;br/&gt;+ classCode: String" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#188038;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="650" y="300" width="420" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="grading" value="&lt;b&gt;&lt;&lt;concept&gt;&gt; GradingScale&lt;/b&gt;&lt;br/&gt;--------------------&lt;br/&gt;+ maxGrade: A+&lt;br/&gt;+ minGrade: F-" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#188038;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="650" y="440" width="420" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="report" value="&lt;b&gt;&lt;&lt;concept&gt;&gt; Report&lt;/b&gt;&lt;br/&gt;--------------------&lt;br/&gt;+ reportId: String&lt;br/&gt;+ createdAt: Date" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#188038;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="120" width="440" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Generalization edges -->
+        <mxCell id="g1" style="endArrow=block;endFill=0;endSize=18;html=1;strokeColor=#1A73E8;" edge="1" parent="1" source="student" target="user"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="g2" style="endArrow=block;endFill=0;endSize=18;html=1;strokeColor=#1A73E8;" edge="1" parent="1" source="lecturer" target="user"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="g3" style="endArrow=block;endFill=0;endSize=18;html=1;strokeColor=#1A73E8;" edge="1" parent="1" source="admin" target="user"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="g4" style="endArrow=block;endFill=0;endSize=18;html=1;strokeColor=#1A73E8;" edge="1" parent="1" source="leader" target="user"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Relationships with labels + multiplicities (best-effort using edge labels) -->
+        <mxCell id="r1" value="supervises (1..*)" style="endArrow=oval;endFill=0;html=1;strokeColor=#555555;" edge="1" parent="1" source="leader" target="lecturer"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r2" value="manages (1..*)" style="endArrow=oval;endFill=0;html=1;strokeColor=#555555;" edge="1" parent="1" source="leader" target="module"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r3" value="taughtBy (1..1)" style="endArrow=open;html=1;strokeColor=#555555;" edge="1" parent="1" source="module" target="lecturer"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r4" value="has (0..1)" style="endArrow=diamond;endFill=1;html=1;strokeColor=#555555;" edge="1" parent="1" source="module" target="cls"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r5" value="enrols (*..*)" style="endArrow=open;html=1;strokeColor=#555555;" edge="1" parent="1" source="cls" target="student"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r6" value="analyses (5..*)" style="endArrow=oval;endFill=0;html=1;strokeColor=#555555;" edge="1" parent="1" source="leader" target="report"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r7" value="updates (1)" style="dashed=1;endArrow=open;html=1;strokeColor=#555555;" edge="1" parent="1" source="admin" target="grading"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Note -->
+        <mxCell id="note" value="Note: Module/Class/GradingScale/Report are conceptual (may not exist as .java classes yet)." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#F29900;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="270" width="440" height="70" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

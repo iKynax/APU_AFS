@@ -6,6 +6,10 @@ Generated on 2026-02-04.
 - `docs/class-diagram.puml`
 - `docs/class-diagram.drawio`
 
+## Domain relationship diagram (conceptual)
+- `docs/domain-class-diagram.puml`
+- `docs/domain-class-diagram.drawio`
+
 ## How to render
 ### Option 0: draw.io / diagrams.net
 - Open `docs/class-diagram.drawio` in https://app.diagrams.net/ (or VS Code draw.io extension) and export as PNG/PDF.
@@ -24,3 +28,6 @@ Generated on 2026-02-04.
 ## Notes
 - The diagram includes only the 5 classes in `src/com/afs/model/` (`User`, `Student`, `Lecturer`, `Administrator`, `AcademicLeader`).
 - GUI (`com.afs.gui`) and core (`com.afs.core`) classes are intentionally excluded.
+
+### Domain relationships you provided
+- The domain diagram adds conceptual classes (e.g., `Module`, `Class`, `GradingScale`, `Report`) to show association/aggregation/composition multiplicities.
