@@ -146,4 +146,135 @@ public class DataManager {
         String logEntry = timestamp + " | UserID: " + userID + " | Action: " + action;
         appendData(LOG_FILE, logEntry);
     }
+
+    // ==========================================
+    // TYPE-SAFE OBJECT READERS (OOP Enhancement)
+    // ==========================================
+
+    /**
+     * Reads all modules as CourseModule objects.
+     * @return List of CourseModule objects
+     */
+    public static List<CourseModule> readCourseModules() {
+        List<CourseModule> modules = new ArrayList<>();
+        List<String[]> rawData = readData(MODULES_FILE);
+        for (String[] parts : rawData) {
+            CourseModule m = CourseModule.fromCSV(String.join(",", parts));
+            if (m != null) modules.add(m);
+        }
+        return modules;
+    }
+
+    /**
+     * Reads all class groups as ClassGroup objects.
+     * @return List of ClassGroup objects
+     */
+    public static List<ClassGroup> readClassGroups() {
+        List<ClassGroup> classes = new ArrayList<>();
+        List<String[]> rawData = readData(CLASSES_FILE);
+        for (String[] parts : rawData) {
+            ClassGroup c = ClassGroup.fromCSV(String.join(",", parts));
+            if (c != null) classes.add(c);
+        }
+        return classes;
+    }
+
+    /**
+     * Reads all assessments as Assessment objects.
+     * @return List of Assessment objects
+     */
+    public static List<Assessment> readAssessments() {
+        List<Assessment> assessments = new ArrayList<>();
+        List<String[]> rawData = readData(ASSESSMENTS_FILE);
+        for (String[] parts : rawData) {
+            Assessment a = Assessment.fromCSV(String.join(",", parts));
+            if (a != null) assessments.add(a);
+        }
+        return assessments;
+    }
+
+    /**
+     * Reads all results as Result objects.
+     * @return List of Result objects
+     */
+    public static List<Result> readResults() {
+        List<Result> results = new ArrayList<>();
+        List<String[]> rawData = readData(RESULTS_FILE);
+        for (String[] parts : rawData) {
+            Result r = Result.fromCSV(String.join(",", parts));
+            if (r != null) results.add(r);
+        }
+        return results;
+    }
+
+    /**
+     * Reads all grade ranges as GradeRange objects.
+     * @return List of GradeRange objects
+     */
+    public static List<GradeRange> readGradeRanges() {
+        List<GradeRange> grades = new ArrayList<>();
+        List<String[]> rawData = readData(GRADING_SCALE_FILE);
+        for (String[] parts : rawData) {
+            GradeRange g = GradeRange.fromCSV(String.join(",", parts));
+            if (g != null) grades.add(g);
+        }
+        return grades;
+    }
+
+    /**
+     * Reads all submissions as Submission objects.
+     * @return List of Submission objects
+     */
+    public static List<Submission> readSubmissions() {
+        List<Submission> submissions = new ArrayList<>();
+        List<String[]> rawData = readData(SUBMISSIONS_FILE);
+        for (String[] parts : rawData) {
+            Submission s = Submission.fromCSV(String.join(",", parts));
+            if (s != null) submissions.add(s);
+        }
+        return submissions;
+    }
+
+    /**
+     * Reads all feedback/comments as Feedback objects.
+     * @return List of Feedback objects
+     */
+    public static List<Feedback> readFeedback() {
+        List<Feedback> feedbackList = new ArrayList<>();
+        List<String[]> rawData = readData(COMMENTS_FILE);
+        for (String[] parts : rawData) {
+            Feedback f = Feedback.fromCSV(String.join(",", parts));
+            if (f != null) feedbackList.add(f);
+        }
+        return feedbackList;
+    }
+
+    /**
+     * Reads all supervision assignments as Supervision objects.
+     * @return List of Supervision objects
+     */
+    public static List<Supervision> readSupervisions() {
+        List<Supervision> supervisions = new ArrayList<>();
+        List<String[]> rawData = readData(SUPERVISION_FILE);
+        for (String[] parts : rawData) {
+            Supervision s = Supervision.fromCSV(String.join(",", parts));
+            if (s != null) supervisions.add(s);
+        }
+        return supervisions;
+    }
+
+    /**
+     * Calculates a grade letter based on percentage using the grading scale.
+     * @param percentage The percentage to evaluate
+     * @return Grade letter or "F" if no match found
+     */
+    public static String calculateGradeFromScale(double percentage) {
+        List<GradeRange> grades = readGradeRanges();
+        for (GradeRange g : grades) {
+            if (g.isInRange(percentage)) {
+                return g.getGradeLetter();
+            }
+        }
+        return "F"; // Default fallback
+    }
 }
