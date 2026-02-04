@@ -1,0 +1,83 @@
+@startuml
+' APU Assessment Feedback System (AFS) - Model Class Diagram Only
+' Generated: 2026-02-04
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide circle
+
+package "com.afs.model" {
+  abstract class User <<abstract>> {
+    #id: String
+    #username: String
+    #password: String
+    #name: String
+    #gender: String
+    #email: String
+    #phone: String
+    #age: int
+    #role: String
+
+    +User(id: String, username: String, password: String, name: String, gender: String, email: String, phone: String, age: int, role: String)
+
+    +getId(): String
+    +getUsername(): String
+    +getPassword(): String
+    +getName(): String
+    +getGender(): String
+    +getEmail(): String
+    +getPhone(): String
+    +getAge(): int
+    +getRole(): String
+
+    +setId(id: String): void
+    +setUsername(username: String): void
+    +setPassword(password: String): void
+    +setName(name: String): void
+    +setGender(gender: String): void
+    +setEmail(email: String): void
+    +setPhone(phone: String): void
+    +setAge(age: int): void
+    +setRole(role: String): void
+
+    {abstract} +toString(): String
+  }
+
+  class Student {
+    -enrolledClassIDs: List<String>
+    +Student(id: String, username: String, password: String, name: String, gender: String, email: String, phone: String, age: int)
+    +getEnrolledClassIDs(): List<String>
+    +setEnrolledClassIDs(enrolledClassIDs: List<String>): void
+    +toString(): String
+    {static} +fromCSV(csvLine: String): Student
+  }
+
+  class Lecturer {
+    -assignedModuleIDs: List<String>
+    +Lecturer(id: String, username: String, password: String, name: String, gender: String, email: String, phone: String, age: int)
+    +getAssignedModuleIDs(): List<String>
+    +setAssignedModuleIDs(assignedModuleIDs: List<String>): void
+    +toString(): String
+    {static} +fromCSV(csvLine: String): Lecturer
+  }
+
+  class Administrator {
+    +Administrator(id: String, username: String, password: String, name: String, gender: String, email: String, phone: String, age: int)
+    +toString(): String
+    {static} +fromCSV(csvLine: String): Administrator
+  }
+
+  class AcademicLeader {
+    +AcademicLeader(id: String, username: String, password: String, name: String, gender: String, email: String, phone: String, age: int)
+    +toString(): String
+    {static} +fromCSV(csvLine: String): AcademicLeader
+  }
+
+  User <|-- Student
+  User <|-- Lecturer
+  User <|-- Administrator
+  User <|-- AcademicLeader
+}
+
+@enduml

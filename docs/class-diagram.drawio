@@ -1,0 +1,51 @@
+<mxfile host="app.diagrams.net" modified="2026-02-04T00:00:00.000Z" agent="GitHub Copilot" version="24.7.17" type="device">
+  <diagram id="apu-afs-model-only" name="Model Class Diagram">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Package header -->
+        <mxCell id="pkgModel" value="com.afs.model" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F0FE;strokeColor=#1A73E8;fontStyle=1;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="520" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Classes -->
+        <mxCell id="clsUser" value="&lt;b&gt;&lt;&lt;abstract&gt;&gt; User&lt;/b&gt;&lt;br/&gt;--------------------&lt;br/&gt;# id: String&lt;br/&gt;# username: String&lt;br/&gt;# password: String&lt;br/&gt;# name: String&lt;br/&gt;# gender: String&lt;br/&gt;# email: String&lt;br/&gt;# phone: String&lt;br/&gt;# age: int&lt;br/&gt;# role: String&lt;br/&gt;--------------------&lt;br/&gt;+ getters/setters&lt;br/&gt;+ toString(): String (abstract)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A73E8;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="520" height="240" as="geometry" />
+        </mxCell>
+
+        <mxCell id="clsStudent" value="&lt;b&gt;Student&lt;/b&gt;&lt;br/&gt;--------------------&lt;br/&gt;- enrolledClassIDs: List&lt;String&gt;&lt;br/&gt;--------------------&lt;br/&gt;+ fromCSV(csvLine): Student&lt;br/&gt;+ toString(): String" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A73E8;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="370" width="250" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="clsLecturer" value="&lt;b&gt;Lecturer&lt;/b&gt;&lt;br/&gt;--------------------&lt;br/&gt;- assignedModuleIDs: List&lt;String&gt;&lt;br/&gt;--------------------&lt;br/&gt;+ fromCSV(csvLine): Lecturer&lt;br/&gt;+ toString(): String" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A73E8;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="310" y="370" width="250" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="clsAdmin" value="&lt;b&gt;Administrator&lt;/b&gt;&lt;br/&gt;--------------------&lt;br/&gt;+ fromCSV(csvLine): Administrator&lt;br/&gt;+ toString(): String" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A73E8;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="540" width="250" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="clsLeader" value="&lt;b&gt;AcademicLeader&lt;/b&gt;&lt;br/&gt;--------------------&lt;br/&gt;+ fromCSV(csvLine): AcademicLeader&lt;br/&gt;+ toString(): String" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A73E8;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="310" y="540" width="250" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Inheritance (generalization) -->
+        <mxCell id="eUserStudent" style="endArrow=block;endFill=0;endSize=18;html=1;strokeColor=#1A73E8;" edge="1" parent="1" source="clsStudent" target="clsUser">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eUserLecturer" style="endArrow=block;endFill=0;endSize=18;html=1;strokeColor=#1A73E8;" edge="1" parent="1" source="clsLecturer" target="clsUser">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eUserAdmin" style="endArrow=block;endFill=0;endSize=18;html=1;strokeColor=#1A73E8;" edge="1" parent="1" source="clsAdmin" target="clsUser">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eUserLeader" style="endArrow=block;endFill=0;endSize=18;html=1;strokeColor=#1A73E8;" edge="1" parent="1" source="clsLeader" target="clsUser">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
