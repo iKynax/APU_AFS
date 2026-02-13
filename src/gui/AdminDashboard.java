@@ -1043,6 +1043,26 @@ public class AdminDashboard extends JFrame {
         List<String> newLines = new ArrayList<>();
         String extraData = "NONE"; 
 
+        // Uniqueness check for username, email, and phone (applies to both create and edit)
+        for (String[] u : allUsers) {
+            if (u.length < 7) continue;
+            // Skip the current user being edited so they can keep their own values
+            if (isEditMode && u[0].equals(id)) continue;
+
+            if (u[1].equalsIgnoreCase(user)) {
+                showError("Username '" + user + "' is already taken.");
+                return false;
+            }
+            if (u[5].equalsIgnoreCase(email)) {
+                showError("Email '" + email + "' is already in use.");
+                return false;
+            }
+            if (u[6].equals(phone)) {
+                showError("Phone number '" + phone + "' is already associated with another account.");
+                return false;
+            }
+        }
+
         if (isEditMode) {
             for (String[] u : allUsers) {
                 if (u[0].equals(id)) {
@@ -1054,12 +1074,6 @@ public class AdminDashboard extends JFrame {
                 if (!u[0].equals(id)) newLines.add(String.join(",", u));
             }
         } else {
-            for(String[] u : allUsers) {
-                if(u[1].equalsIgnoreCase(user)) {
-                    showError("Username '" + user + "' is already taken.");
-                    return false;
-                }
-            }
             newLines.addAll(convertToStringList(allUsers));
         }
 

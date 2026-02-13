@@ -3,7 +3,7 @@ L002,S001,hi sir
 L001,S001,how sir,i dont know man
 L001,S001,rahh,yo what
 L001,S001,rahhh sir,no man
-L001,S001,AUDIQWNDIQWD,2I9RHJ92JRIO13WMD
-L001,S001,ASDASDAD,ADASDASDASDASDASD
-L001,S001,ASDASDASD,ASDASDASDASSD
-L001,S001,ASDASDASDASD,DASDASDASDASD
+L001,S001,Sir regarding the Java Interface class I was confused about multiple inheritance.,Java interfaces allow multiple implementation unlike classes abstracting the complexity.
+L001,S002,Can I get an extension on the project assignment?,Please bring your medical certificate to the office.
+L002,S001,Ms Grace is normalization covered in the exam?,Yes up to 3NF.
+L003,S003,Sir I cannot compile my Linux kernel.,-

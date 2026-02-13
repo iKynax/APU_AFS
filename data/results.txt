@@ -4,3 +4,12 @@ S001,CS102,Exam,90,A+,Excellent
 S003,CS101,Quiz 1,60,B,Average
 S002,CS102,Exam,75,A,Well done
 S001,M003,AS_TEST_02,35,A,lol
+S001,M001,AS001,9.5,A+,Excellent work on polymorphism.
+S001,M001,AS002,38,A+,Code structure was very clean.
+S001,M001,AS003,45,A+,Consistent high performance.
+S002,M001,AS001,7.0,B+,Good understanding but minor syntax errors.
+S002,M001,AS002,30,B,Logic is sound but lacked comments.
+S003,M001,AS001,4.5,F,Please revise inheritance concepts.
+S001,M003,AS004,18,A,Great SQL queries.
+S002,M003,AS004,15,B+,Solid effort.
+S004,M003,AS004,12,B,Consult me regarding normalization.
