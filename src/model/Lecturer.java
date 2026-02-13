@@ -19,7 +19,7 @@ public class Lecturer extends User {
     public String toString() {
         String modulesString = String.join(";", assignedModuleIDs);
         if (modulesString.isEmpty()) modulesString = "NONE";
-        return id + "," + username + "," + password + "," + name + "," + gender + "," + email + "," + phone + "," + age + "," + role + "," + modulesString;
+        return getId() + "," + getUsername() + "," + getPassword() + "," + getName() + "," + getGender() + "," + getEmail() + "," + getPhone() + "," + getAge() + "," + getRole() + "," + modulesString;
     }
 
     public static Lecturer fromCSV(String csvLine) {

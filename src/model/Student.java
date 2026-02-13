@@ -19,7 +19,7 @@ public class Student extends User {
     public String toString() {
         String classesString = String.join(";", enrolledClassIDs);
         if (classesString.isEmpty()) classesString = "NONE";
-        return id + "," + username + "," + password + "," + name + "," + gender + "," + email + "," + phone + "," + age + "," + role + "," + classesString;
+        return getId() + "," + getUsername() + "," + getPassword() + "," + getName() + "," + getGender() + "," + getEmail() + "," + getPhone() + "," + getAge() + "," + getRole() + "," + classesString;
     }
 
     public static Student fromCSV(String csvLine) {
