@@ -1,4 +1,4 @@
-package com.afs.model;
+package model;
 
 /**
  * Represents a class group linked to a module.

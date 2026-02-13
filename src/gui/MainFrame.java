@@ -1,12 +1,9 @@
-package com.afs.gui;
+package gui;
 
-import com.afs.core.DataManager;
-import com.afs.model.*;
+import core.DataManager;
+import model.*;
 import javax.swing.*;
-import javax.swing.border.EmptyBorder;
 import java.awt.*;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import java.io.File;
 import java.io.InputStream;
 import java.util.List;
@@ -554,9 +551,5 @@ public class MainFrame extends JFrame {
         else if (user instanceof AcademicLeader) new AcademicLeaderDashboard((AcademicLeader) user);
         else if (user instanceof Lecturer) new LecturerDashboard((Lecturer) user);
         else if (user instanceof Student) new StudentDashboard((Student) user);
-    }
-
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new MainFrame().setVisible(true));
     }
 }

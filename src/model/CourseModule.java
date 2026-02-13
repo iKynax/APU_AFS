@@ -1,4 +1,4 @@
-package com.afs.model;
+package model;
 
 /**
  * Represents an academic module/course in the system.

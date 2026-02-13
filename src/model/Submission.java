@@ -1,4 +1,4 @@
-package com.afs.model;
+package model;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;

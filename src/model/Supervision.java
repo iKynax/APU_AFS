@@ -1,4 +1,4 @@
-package com.afs.model;
+package model;
 
 /**
  * Represents a supervision relationship between AcademicLeader and Lecturer.

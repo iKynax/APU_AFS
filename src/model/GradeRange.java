@@ -1,4 +1,4 @@
-package com.afs.model;
+package model;
 
 /**
  * Represents a grade range in the grading scale (e.g., A+ = 80-100).

@@ -1,7 +1,7 @@
-package com.afs.gui;
+package gui;
 
-import com.afs.core.DataManager;
-import com.afs.model.*;
+import core.DataManager;
+import model.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -30,13 +30,6 @@ public class LecturerDashboard extends JFrame {
     private String currentGradingSort = "Name (A-Z)";
     private JLabel gradingStatusLabel;
     private double currentMaxMarks = 100.0; // Dynamic max marks for validation
-
-    // --- State: Feedback ---
-    private List<String[]> feedbackMasterList = new ArrayList<>();
-    private DefaultTableModel feedbackModel;
-    private String currentFeedSearch = "";
-    private String currentFeedSort = "Latest (Default)";
-    private JLabel feedbackStatusLabel;
 
     public LecturerDashboard(Lecturer lecturer) {
         this.lecturer = lecturer;
@@ -895,75 +888,6 @@ public class LecturerDashboard extends JFrame {
          dialog.setVisible(true);
     }
 
-    private void openReplyDialog(String sid, String studentComment) {
-        JDialog dialog = new JDialog(this, "Reply to Feedback", true);
-        dialog.setSize(500, 400);
-        dialog.setLayout(new BorderLayout());
-        dialog.setLocationRelativeTo(this);
-        
-        JPanel content = new JPanel();
-        content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
-        content.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
-        content.setBackground(new Color(245, 245, 245));
-
-        // Original Comment Header
-        JLabel lblOrig = new JLabel("Student Comment (" + sid + "):");
-        lblOrig.setFont(new Font("Arial", Font.BOLD, 12));
-        lblOrig.setAlignmentX(Component.LEFT_ALIGNMENT);
-        
-        JTextArea areaOrig = new JTextArea(studentComment);
-        areaOrig.setRows(4);
-        areaOrig.setLineWrap(true);
-        areaOrig.setWrapStyleWord(true);
-        areaOrig.setEditable(false);
-        areaOrig.setBackground(new Color(230, 230, 230));
-        areaOrig.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
-        
-        // Reply Header
-        JLabel lblReply = new JLabel("Your Reply:");
-        lblReply.setFont(new Font("Arial", Font.BOLD, 12));
-        lblReply.setAlignmentX(Component.LEFT_ALIGNMENT);
-        
-        JTextArea areaReply = new JTextArea();
-        areaReply.setRows(6);
-        areaReply.setLineWrap(true);
-        areaReply.setWrapStyleWord(true);
-        areaReply.setBorder(BorderFactory.createLineBorder(Color.GRAY));
-
-        // Adding to content
-        content.add(lblOrig);
-        content.add(Box.createVerticalStrut(5));
-        content.add(new JScrollPane(areaOrig));
-        content.add(Box.createVerticalStrut(15));
-        content.add(lblReply);
-        content.add(Box.createVerticalStrut(5));
-        content.add(new JScrollPane(areaReply));
-
-        // Buttons
-        JPanel btnPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        JButton sendBtn = createStyledButton("Send Reply", new Color(100, 149, 237));
-        JButton cancelBtn = createStyledButton("Cancel", new Color(220, 53, 69));
-
-        sendBtn.addActionListener(e -> {
-            String r = areaReply.getText().trim();
-            if(r.isEmpty()) { showError("Reply cannot be empty."); return; }
-            updateCommentReply(sid, studentComment, r);
-            refreshFeedbackList();
-            updateFeedbackTable();
-            JOptionPane.showMessageDialog(this, "Reply Sent!");
-            dialog.dispose();
-        });
-        
-        cancelBtn.addActionListener(e -> dialog.dispose());
-
-        btnPanel.add(cancelBtn);
-        btnPanel.add(sendBtn);
-
-        dialog.add(content, BorderLayout.CENTER);
-        dialog.add(btnPanel, BorderLayout.SOUTH);
-        dialog.setVisible(true);
-    }
-
     // ==========================================
     // HELPERS & LOGIC
     // ==========================================
@@ -1139,43 +1063,6 @@ public class LecturerDashboard extends JFrame {
         if(gradingStatusLabel != null) gradingStatusLabel.setText("Total Students: " + filtered.size());
     }
 
-    private void refreshFeedbackList() {
-        // FIXED: Use centralized path constant
-        feedbackMasterList = DataManager.readData(DataManager.COMMENTS_FILE);
-    }
-
-    private void updateFeedbackTable() {
-        if(feedbackModel == null) return;
-        feedbackModel.setRowCount(0);
-        
-        List<String[]> filtered = new ArrayList<>();
-        String q = currentFeedSearch.toLowerCase();
-        
-        for(String[] c : feedbackMasterList) {
-            if(c.length >= 3 && c[0].equals(lecturer.getId())) {
-                 if(q.isEmpty() || c[1].toLowerCase().contains(q) || c[2].toLowerCase().contains(q)) {
-                     String reply = (c.length > 3) ? c[3] : "-";
-                     filtered.add(new String[]{c[1], c[2], reply});
-                 }
-            }
-        }
-        
-        Comparator<String[]> comp;
-        if (currentFeedSort.equals("Student ID (Asc)")) {
-            comp = Comparator.comparing((String[] r) -> r[0]);
-        } else {
-            // Default "Latest" - assuming file order is chronological, we reverse it
-            Collections.reverse(filtered);
-            comp = null; 
-        }
-        
-        if(comp != null) filtered.sort(comp);
-        
-        for(String[] row : filtered) feedbackModel.addRow(row);
-        
-        if(feedbackStatusLabel != null) feedbackStatusLabel.setText("Total Feedback: " + filtered.size());
-    }
-
     private void updateCommentReply(String sid, String comment, String reply) {
         // FIXED: Use centralized path constant
         List<String[]> all = DataManager.readData(DataManager.COMMENTS_FILE);
@@ -1189,43 +1076,6 @@ public class LecturerDashboard extends JFrame {
             }
         }
         newLines.add(lecturer.getId() + "," + sid + "," + comment + "," + reply);
-        // FIXED: Use centralized path constant
-        DataManager.overwriteFile(DataManager.COMMENTS_FILE, newLines);
-    }
-
-    private void showStudentDetailsDialog(String studentId) {
-        List<String[]> users = DataManager.readData(DataManager.USERS_FILE);
-        String details = "Student not found.";
-        
-        for(String[] u : users) {
-             if(u.length > 0 && u[0].equals(studentId)) {
-                String name = (u.length > 3) ? u[3] : "N/A";
-                String email = (u.length > 5) ? u[5] : "N/A";
-                String phone = (u.length > 6) ? u[6] : "N/A";
-                
-                details = "Student ID: " + u[0] + "\n" +
-                          "Name: " + name + "\n" +
-                          "Email: " + email + "\n" +
-                          "Phone: " + phone;
-                break;
-            }
-        }
-        JOptionPane.showMessageDialog(this, details, "Student Details", JOptionPane.INFORMATION_MESSAGE);
-    }
-
-    private void deleteFeedback(String sid, String comment) {
-        // FIXED: Use centralized path constant
-        List<String[]> all = DataManager.readData(DataManager.COMMENTS_FILE);
-        List<String> newLines = new ArrayList<>();
-        
-        for(String[] c : all) {
-            // Criteria: LecturerID, StudentID, Comment Text
-            boolean match = (c.length >= 3 && c[0].equals(lecturer.getId()) && c[1].equals(sid) && c[2].equals(comment));
-            
-            if(!match) {
-                newLines.add(String.join(",", c));
-            }
-        }
         // FIXED: Use centralized path constant
         DataManager.overwriteFile(DataManager.COMMENTS_FILE, newLines);
     }

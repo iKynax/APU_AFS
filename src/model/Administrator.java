@@ -1,4 +1,4 @@
-package com.afs.model;
+package model;
 
 public class Administrator extends User {
 

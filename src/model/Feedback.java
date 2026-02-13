@@ -1,4 +1,4 @@
-package com.afs.model;
+package model;
 
 /**
  * Represents a feedback/comment exchange between Student and Lecturer.

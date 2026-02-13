@@ -1,4 +1,4 @@
-package com.afs.model;
+package model;
 
 /**
  * Represents an assessment (Quiz, Assignment, Project, Final Exam).

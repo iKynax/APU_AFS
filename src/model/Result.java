@@ -1,4 +1,4 @@
-package com.afs.model;
+package model;
 
 /**
  * Represents a student's result for an assessment.

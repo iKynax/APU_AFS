@@ -1,20 +1,15 @@
-package com.afs.gui;
+package gui;
 
-import com.afs.core.DataManager;
-import com.afs.model.*;
+import core.DataManager;
+import model.*;
 import javax.swing.*;
-import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.io.File;
-import java.io.IOException;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.List;
-import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 public class StudentDashboard extends JFrame {
     private Student student;
@@ -82,7 +77,6 @@ public class StudentDashboard extends JFrame {
         add(tabbedPane, BorderLayout.CENTER);
         
         // Ensure submission file exists (using DataManager logic essentially)
-        // Removed explicit createFileIfNotExists as DataManager.appendData handles folder creation now
         
         setVisible(true);
     }
@@ -1242,15 +1236,6 @@ public class StudentDashboard extends JFrame {
         }
     }
 
-    private void createFileIfNotExists(String path) {
-        try {
-            File f = new File(path);
-            if(!f.exists()) {
-                f.getParentFile().mkdirs();
-                f.createNewFile();
-            }
-        } catch(IOException e) {}
-    }
 
     // ==========================================
     // UI HELPERS

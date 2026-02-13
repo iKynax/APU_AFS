@@ -1,6 +1,6 @@
-package com.afs.core;
+package core;
 
-import com.afs.model.*;
+import model.*;
 import java.io.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -21,19 +21,29 @@ public class DataManager {
     public static final String SUBMISSIONS_FILE = "data/submissions.txt";
 
     // --- Smart Path Resolver ---
-    // Handles difference between running inside "APU_AFS" vs parent folder
+    // Handles difference between running from project root vs src folder
     private static File resolveFile(String path) {
+        // 1. Try standard path (Project Root)
         File f = new File(path);
-        if (f.exists()) return f; // Found at root (e.g. data/users.txt)
+        if (f.exists()) return f; 
         
+        // 2. Try Parent Directory (If running from src/)
+        File fParent = new File("../" + path);
+        if (fParent.exists()) return fParent;
+        
+        // 3. Try APU_AFS subfolder (If running from parent of project)
         File fAlt = new File("APU_AFS/" + path); 
-        if (fAlt.exists()) return fAlt; // Found in subfolder (e.g. APU_AFS/data/users.txt)
+        if (fAlt.exists()) return fAlt; 
         
-        // If neither exists (writing new file), prefer the standard root path
-        // unless APU_AFS folder exists locally, then put it there.
-        if (new File("APU_AFS").exists() && new File("APU_AFS").isDirectory()) {
-            return fAlt;
+        // 4. Creation Logic (Writing new files)
+        // If we are currently inside the 'src' folder, write to the parent (Project Root)
+        // instead of creating a 'data' folder inside 'src'.
+        String currentDir = System.getProperty("user.dir");
+        if (currentDir.endsWith("src") || currentDir.endsWith("src" + File.separator)) {
+             return fParent;
         }
+        
+        // Default to root
         return f;
     }
 

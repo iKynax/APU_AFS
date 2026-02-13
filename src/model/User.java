@@ -1,4 +1,4 @@
-package com.afs.model;
+package model;
 
 public abstract class User {
     protected String id;
