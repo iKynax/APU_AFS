@@ -731,20 +731,40 @@ public class AcademicLeaderDashboard extends JFrame {
         JButton cancelBtn = createStyledButton("Cancel", new Color(220, 53, 69));
 
         saveBtn.addActionListener(e -> {
-            // Validation
-            if(userField.getText().isEmpty() || new String(passField.getPassword()).isEmpty() || nameField.getText().isEmpty()) {
-                showError("Username, Password, and Name cannot be empty."); return;
-            }
-            if (!phoneField.getText().matches("\\d{10,11}")) { 
-                showError("Phone must be 10-11 digits without hyphens."); return;
-            }
+             String user = userField.getText().trim();
+             String pass = new String(passField.getPassword()).trim();
+             String name = nameField.getText().trim();
+             String email = emailField.getText().trim();
+             String phone = phoneField.getText().trim();
+
+             if(user.isEmpty() || pass.isEmpty() || name.isEmpty()) {
+                 showError("Username, Password, and Name cannot be empty."); return;
+             }
+
+             if (!pass.matches("^(?=.*[0-9])(?=.*[a-zA-Z])[^,]{6,}$")) {
+                 showError("Password must contain at least 6 characters, include both letters and numbers, and no commas.");
+                 return;
+             }
+
+             if (!name.matches("^[a-zA-Z .'-]+$")) {
+                 showError("Name contains invalid characters (Allowed: Letters, spaces, '.', '-', ''').");
+                 return;
+             }
+
+             if (!phone.matches("\\d{10,11}")) { 
+                 showError("Phone must be 10-11 digits without hyphens."); return;
+             }
+     
+             if (!java.util.regex.Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$").matcher(email).matches()) {
+                 showError("Invalid Email Format."); return;
+             }
 
             // Update Object
-            leader.setUsername(userField.getText());
-            leader.setPassword(new String(passField.getPassword()));
-            leader.setName(nameField.getText());
-            leader.setEmail(emailField.getText());
-            leader.setPhone(phoneField.getText());
+            leader.setUsername(user);
+            leader.setPassword(pass);
+            leader.setName(name);
+            leader.setEmail(email);
+            leader.setPhone(phone);
             try { leader.setAge(Integer.parseInt(ageField.getText())); } catch(Exception ex) {}
 
             // Update File

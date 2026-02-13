@@ -1017,10 +1017,19 @@ public class AdminDashboard extends JFrame {
         panel.add(comp, gbc);
     }
 
-    private boolean validateAndSaveUser(boolean isEditMode, String id, String user, String pass, String name, 
-                                      String gender, String email, String phone, String ageStr, String role) {
+    private boolean validateAndSaveUser(boolean isEditMode, String id, String user, String pass, String name, String gender, String email, String phone, String ageStr, String role) {
         if (user.isEmpty() || pass.isEmpty() || name.isEmpty() || email.isEmpty() || phone.isEmpty() || ageStr.isEmpty()) {
             showError("All fields must be filled.");
+            return false;
+        }
+
+        if (!pass.matches("^(?=.*[0-9])(?=.*[a-zA-Z])[^,]{6,}$")) {
+            showError("Password must contain at least 6 characters, include both letters and numbers, and no commas.");
+            return false;
+        }
+
+        if (!name.matches("^[a-zA-Z .'-]+$")) {
+            showError("Name contains invalid characters (Allowed: Letters, spaces, '.', '-', ''').");
             return false;
         }
 
@@ -1035,7 +1044,7 @@ public class AdminDashboard extends JFrame {
             showError("Phone must be 10-11 digits without hyphens."); return false;
         }
 
-        if (!Pattern.compile("^[A-Za-z0-9+_.-]+@(.+)$").matcher(email).matches()) {
+        if (!Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$").matcher(email).matches()) {
             showError("Invalid Email Format."); return false;
         }
 

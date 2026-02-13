@@ -416,14 +416,15 @@ public class MainFrame extends JFrame {
                 JOptionPane.showMessageDialog(this, "Username must be at least 3 characters.", "Validation Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
-            if (pass.length() < 6) {
-                JOptionPane.showMessageDialog(this, "Password must be at least 6 characters.", "Validation Error", JOptionPane.ERROR_MESSAGE);
+            if (!pass.matches("^(?=.*[0-9])(?=.*[a-zA-Z]).{6,}$")) {
+                JOptionPane.showMessageDialog(this, "Password must be at least 6 characters and contain both letters and numbers.", "Validation Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
             // 4. Regex Validations
             // Basic Email Regex
-            if (!Pattern.compile("^[A-Za-z0-9+_.-]+@(.+)$").matcher(email).matches()) {
+            if (!Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$").matcher
+						(email).matches()) {
                 JOptionPane.showMessageDialog(this, "Invalid Email format.", "Validation Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }

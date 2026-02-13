@@ -597,7 +597,7 @@ public class StudentDashboard extends JFrame {
             if (selectedLecturer != null && !comment.isEmpty()) {
                 String lectId = selectedLecturer.split(":")[0];
                 // Format: LecturerID,StudentID,Comment,Reply
-                String line = lectId + "," + student.getId() + "," + comment;
+                String line = lectId + "," + student.getId() + "," + comment.replace(",", "|").replace("\n", "~");
                 DataManager.appendData(COMMENTS_FILE, line);
                 JOptionPane.showMessageDialog(this, "Comment sent successfully!");
                 commentArea.setText("");
@@ -751,14 +751,37 @@ public class StudentDashboard extends JFrame {
         
         JButton save = createStyledButton("Save Changes", new Color(60, 179, 113));
         save.addActionListener(e -> {
-            if(nameF.getText().isEmpty() || new String(passF.getPassword()).isEmpty()) {
+            String name = nameF.getText().trim();
+            String pass = new String(passF.getPassword()).trim();
+            String email = emailF.getText().trim();
+            String phone = phoneF.getText().trim();
+
+            if(name.isEmpty() || pass.isEmpty()) {
                 showError("Name and Password cannot be empty."); return;
             }
+
+            if (!pass.matches("^(?=.*[0-9])(?=.*[a-zA-Z])[^,]{6,}$")) {
+                showError("Password must contain at least 6 characters, include both letters and numbers, and no commas.");
+                return;
+            }
+
+            if (!name.matches("^[a-zA-Z .'-]+$")) {
+                showError("Name contains invalid characters (Allowed: Letters, spaces, '.', '-', ''').");
+                return;
+            }
+
+            if (!phone.matches("\\d{10,11}")) { 
+                showError("Phone must be 10-11 digits without hyphens."); return;
+            }
+     
+            if (!java.util.regex.Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$").matcher(email).matches()) {
+                showError("Invalid Email Format."); return;
+            }
             
-            student.setName(nameF.getText());
-            student.setPassword(new String(passF.getPassword()));
-            student.setEmail(emailF.getText());
-            student.setPhone(phoneF.getText());
+            student.setName(name);
+            student.setPassword(pass);
+            student.setEmail(email);
+            student.setPhone(phone);
             
             // Update File
             List<String[]> all = DataManager.readData(DataManager.USERS_FILE);
@@ -975,8 +998,8 @@ public class StudentDashboard extends JFrame {
             // Check if matches student AND selected lecturer
             if(c.length >= 3 && c[1].equals(student.getId()) && c[0].equals(filterLecturerId)) {
                 found = true;
-                String msg = c[2];
-                String reply = (c.length > 3) ? c[3] : null;
+                String msg = c[2].replace("|", ",").replace("~", "\n");
+                String reply = (c.length > 3) ? c[3].replace("|", ",").replace("~", "\n") : null;
                 
                 // --- Message Card ---
                 JPanel card = new JPanel();

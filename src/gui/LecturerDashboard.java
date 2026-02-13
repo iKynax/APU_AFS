@@ -604,8 +604,8 @@ public class LecturerDashboard extends JFrame {
             for(String[] c : comments) {
                 if(c.length >= 3 && c[0].equals(lecturer.getId()) && c[1].equals(sid)) {
                     hasMsg = true;
-                    String msg = c[2];
-                    String reply = (c.length > 3) ? c[3] : "";
+                    String msg = c[2].replace("|", ",").replace("~", "\n");
+                    String reply = (c.length > 3) ? c[3].replace("|", ",").replace("~", "\n") : "";
                     
                     // Create Ticket Bubble
                     JPanel ticket = new JPanel(new BorderLayout());
@@ -710,7 +710,7 @@ public class LecturerDashboard extends JFrame {
     }
 
     // ==========================================
-    // TAB 4: PROFILE (Modern UI) - Copied from AdminDashboard
+    // TAB 4: PROFILE
     // ==========================================
     private JPanel createProfilePanel() {
         // 1. Main Background
@@ -850,14 +850,37 @@ public class LecturerDashboard extends JFrame {
          
          JButton save = createStyledButton("Save Changes", new Color(60, 179, 113));
          save.addActionListener(e -> {
-             if(nameF.getText().isEmpty() || new String(passF.getPassword()).isEmpty()) {
+             String name = nameF.getText().trim();
+             String pass = new String(passF.getPassword()).trim();
+             String email = emailF.getText().trim();
+             String phone = phoneF.getText().trim();
+
+             if(name.isEmpty() || pass.isEmpty()) {
                  showError("Name and Password cannot be empty."); return;
              }
+
+             if (!pass.matches("^(?=.*[0-9])(?=.*[a-zA-Z])[^,]{6,}$")) {
+                 showError("Password must contain at least 6 characters, include both letters and numbers, and no commas.");
+                 return;
+             }
+
+             if (!name.matches("^[a-zA-Z .'-]+$")) {
+                 showError("Name contains invalid characters (Allowed: Letters, spaces, '.', '-', ''').");
+                 return;
+             }
+
+             if (!phone.matches("\\d{10,11}")) { 
+                 showError("Phone must be 10-11 digits without hyphens."); return;
+             }
+     
+             if (!java.util.regex.Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$").matcher(email).matches()) {
+                 showError("Invalid Email Format."); return;
+             }
              
-             lecturer.setName(nameF.getText());
-             lecturer.setPassword(new String(passF.getPassword()));
-             lecturer.setEmail(emailF.getText());
-             lecturer.setPhone(phoneF.getText());
+             lecturer.setName(name);
+             lecturer.setPassword(pass);
+             lecturer.setEmail(email);
+             lecturer.setPhone(phone);
              
              // Update File
              List<String[]> all = DataManager.readData(DataManager.USERS_FILE);
@@ -1069,13 +1092,13 @@ public class LecturerDashboard extends JFrame {
         List<String> newLines = new ArrayList<>();
         for(String[] c : all) {
              // Criteria: LecturerID, StudentID, Comment Text
-            boolean match = (c.length >= 3 && c[0].equals(lecturer.getId()) && c[1].equals(sid) && c[2].equals(comment));
+            boolean match = (c.length >= 3 && c[0].equals(lecturer.getId()) && c[1].equals(sid) && c[2].equals(comment.replace(",", "|").replace("\n", "~")));
             
             if(!match) {
                 newLines.add(String.join(",", c));
             }
         }
-        newLines.add(lecturer.getId() + "," + sid + "," + comment + "," + reply);
+        newLines.add(lecturer.getId() + "," + sid + "," + comment.replace(",", "|").replace("\n", "~") + "," + reply.replace(",", "|").replace("\n", "~"));
         // FIXED: Use centralized path constant
         DataManager.overwriteFile(DataManager.COMMENTS_FILE, newLines);
     }
