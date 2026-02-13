@@ -15,6 +15,7 @@ The **Assessment Feedback System (AFS)** is a Java-based desktop application des
 -   **Feedback System**: Lecturers can provide detailed feedback, and students can view results and comments.
 -   **Data Persistence**: All data is securely stored in local text files (`.txt`), ensuring portability without the need for an external database server.
 
+
 ## How to Run & First-Time Setup
 1.  **Prerequisites**: Ensure you have Java Development Kit (JDK 8 or higher) installed.
 2.  **Compile**:
@@ -124,11 +125,3 @@ Contains all the Swing forms and UI logic.
     *   View ungraded/pending assessments.
 *   **Feedback**: Select a lecturer and send inquiries/messages.
 *   **Profile**: Update password and contact info.
-
-
-## Data Storage
-All application data is stored in the `data/` directory. Do not manually edit these files to avoid data corruption.
--   `users.txt`: User accounts and roles.
--   `modules.txt`: Academic modules.
--   `results.txt`: Student grades.
--   `activity_log.txt`: Audit trail of system actions.
