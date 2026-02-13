@@ -15,6 +15,23 @@ The **Assessment Feedback System (AFS)** is a Java-based desktop application des
 -   **Feedback System**: Lecturers can provide detailed feedback, and students can view results and comments.
 -   **Data Persistence**: All data is securely stored in local text files (`.txt`), ensuring portability without the need for an external database server.
 
+## How to Run & First-Time Setup
+1.  **Prerequisites**: Ensure you have Java Development Kit (JDK 8 or higher) installed.
+2.  **Compile**:
+    Open a terminal/command prompt, navigate to the `src` directory, and run:
+    ```bash
+    javac Main.java
+    ```
+3.  **Run**:
+    ```bash
+    java Main
+    ```
+4.  **Role Authorization**:
+    When attempting to access the **Administrator**, **Academic Leader**, or **Lecturer** dashboards, you will be prompted to enter a security code to verify your authorization level:
+    -   **Administrator**: `ADMIN2024`
+    -   **Academic Leader**: `LEADER2024`
+    -   **Lecturer**: `LECT2024`
+
 
 ## Project Structure & File Guide
 
@@ -68,23 +85,6 @@ Contains all the Swing forms and UI logic.
 -   `grading_scale.txt`: Configuration for grade boundaries (A+, A, B, etc.).
 -   `activity_log.txt`: System audit logs (login times, actions taken).
 
-
-## How to Run & First-Time Setup
-1.  **Prerequisites**: Ensure you have Java Development Kit (JDK 8 or higher) installed.
-2.  **Compile**:
-    Open a terminal/command prompt, navigate to the `src` directory, and run:
-    ```bash
-    javac Main.java
-    ```
-3.  **Run**:
-    ```bash
-    java Main
-    ```
-4.  **Role Authorization**:
-    When attempting to access the **Administrator**, **Academic Leader**, or **Lecturer** dashboards, you will be prompted to enter a security code to verify your authorization level:
-    -   **Administrator**: `ADMIN2024`
-    -   **Academic Leader**: `LEADER2024`
-    -   **Lecturer**: `LECT2024`
 
 ## Functionalities by Role
 

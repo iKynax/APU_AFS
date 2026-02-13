@@ -1,15 +1,102 @@
-S001,CS101,Quiz 1,85,A,Good job
-S002,CS101,Quiz 1,45,F,Needs improvement
-S001,CS102,Exam,90,A+,Excellent
-S003,CS101,Quiz 1,60,B,Average
-S002,CS102,Exam,75,A,Well done
-S001,M003,AS_TEST_02,35,A,lol
-S001,M001,AS001,9.5,A+,Excellent work on polymorphism.
-S001,M001,AS002,38,A+,Code structure was very clean.
-S001,M001,AS003,45,A+,Consistent high performance.
-S002,M001,AS001,7.0,B+,Good understanding but minor syntax errors.
-S002,M001,AS002,30,B,Logic is sound but lacked comments.
-S003,M001,AS001,4.5,F,Please revise inheritance concepts.
-S001,M003,AS004,18,A,Great SQL queries.
-S002,M003,AS004,15,B+,Solid effort.
-S004,M003,AS004,12,B,Consult me regarding normalization.
+S001,M001,AS001,85,A,Good understanding of Java basics
+S001,M001,AS002,92,A+,Excellent OOP implementation
+S001,M002,AS003,78,A,Good web design skills
+S001,M003,AS004,88,A+,Strong SQL knowledge
+S002,M001,AS001,72,B+,Decent work needs improvement
+S002,M002,AS003,85,A,Creative web project
+S003,M001,AS001,55,C,Basic understanding shown
+S003,M001,AS002,62,C,Needs more practice
+S003,M003,AS004,45,D,Study more SQL concepts
+S004,M001,AS001,95,A+,Outstanding performance
+S004,M004,AS007,88,A+,Excellent cloud architecture
+S005,M005,AS009,76,A,Good algorithm knowledge
+S005,M005,AS010,82,A,Well structured code
+S006,M006,AS011,90,A+,Professional software design
+S006,M006,AS012,85,A,Strong SDLC understanding
+S007,M007,AS013,79,A,Good ML implementation
+S007,M007,AS014,73,B+,Decent neural network work
+S008,M008,AS015,91,A+,Excellent security analysis
+S001,M001,AS016,88,A+,Strong Java fundamentals
+S001,M001,AS021,90,A+,Excellent quiz performance
+S001,M001,AS022,87,A,Great design patterns knowledge
+S002,M002,AS023,82,A,Good frontend framework skills
+S002,M002,AS024,78,A,Nice CSS animations
+S003,M003,AS025,70,B+,Improved normalization understanding
+S003,M003,AS026,75,A-,Good NoSQL project
+S004,M004,AS027,92,A+,Perfect Azure deployment
+S004,M004,AS028,88,A+,Strong cloud security knowledge
+S005,M005,AS029,81,A,Good tree understanding
+S005,M005,AS030,89,A+,Excellent graph project
+S006,M006,AS031,94,A+,Outstanding sprint execution
+S006,M006,AS032,86,A,Clear requirements analysis
+S007,M007,AS033,91,A+,Impressive deep learning work
+S007,M007,AS034,84,A,Solid CNN implementation
+S008,M008,AS035,93,A+,Exceptional pen testing skills
+S008,M008,AS036,87,A,Good cryptography knowledge
+S009,M009,AS037,79,A,Decent iOS development
+S009,M009,AS038,71,B+,Cross-platform basics understood
+S010,M010,AS039,83,A,Good router config skills
+S010,M010,AS040,76,A,Network security fundamentals solid
+S011,M001,AS001,67,B,Room for improvement
+S011,M001,AS002,73,B+,Better than expected
+S011,M005,AS009,80,A,Good data structures grasp
+S011,M005,AS010,77,A,Algorithm implementation decent
+S012,M001,AS001,89,A+,Excellent Java basics
+S012,M001,AS002,91,A+,Outstanding OOP work
+S012,M007,AS013,85,A,Good ML fundamentals
+S012,M007,AS014,82,A,Neural networks understood
+S013,M002,AS003,74,B+,Web project needs polish
+S013,M006,AS011,88,A+,Great software design
+S013,M006,AS012,79,A,SDLC concepts clear
+S014,M002,AS003,93,A+,Exceptional web development
+S014,M007,AS013,90,A+,Strong ML skills
+S014,M008,AS015,86,A,Good security awareness
+S015,M003,AS004,81,A,SQL queries well written
+S015,M003,AS005,78,A,Good database design
+S015,M010,AS019,84,A,Network design impressive
+S016,M003,AS004,69,B,SQL needs more practice
+S016,M006,AS011,77,A,Software design acceptable
+S016,M009,AS037,72,B+,Mobile dev basics ok
+S017,M003,AS005,75,A-,Database concepts understood
+S017,M006,AS012,80,A,SDLC well understood
+S017,M010,AS039,71,B+,Router config needs work
+S018,M003,AS006,88,A+,Database assignment excellent
+S018,M007,AS013,83,A,ML model works well
+S018,M007,AS014,79,A,Good neural network quiz
+S019,M004,AS007,94,A+,Cloud architecture outstanding
+S019,M009,AS037,87,A,Great iOS app
+S019,M009,AS038,81,A,Cross-platform good
+S020,M004,AS008,76,A,AWS basics understood
+S020,M005,AS009,82,A,Data structures solid
+S020,M010,AS039,78,A,Router skills developing
+S021,M001,AS016,85,A,Java final exam good
+S021,M001,AS021,92,A+,Quiz 2 excellent
+S021,M001,AS022,88,A+,Design patterns mastered
+S022,M002,AS017,90,A+,Web final outstanding
+S022,M002,AS023,86,A,Frontend framework good
+S022,M002,AS024,83,A,CSS animation nice
+S023,M009,AS018,91,A+,Mobile app impressive
+S023,M009,AS037,89,A+,iOS development great
+S023,M009,AS038,84,A,Cross-platform solid
+S024,M010,AS019,87,A,Network design good
+S024,M010,AS039,82,A,Router config decent
+S024,M010,AS040,79,A,Security quiz passed
+S025,M010,AS020,74,B+,Networking quiz ok
+S025,M011,AS041,81,A,Process scheduling understood
+S025,M011,AS042,77,A,Memory management good
+S026,M001,AS001,90,A+,Java basics excellent
+S026,M001,AS002,86,A,OOP implementation solid
+S026,M002,AS023,83,A,Frontend skills good
+S027,M002,AS003,79,A,Web project decent
+S027,M005,AS009,85,A,Data structures excellent
+S027,M005,AS029,88,A+,Tree traversal mastered
+S028,M003,AS004,72,B+,SQL needs practice
+S028,M006,AS011,91,A+,Software design outstanding
+S028,M006,AS031,87,A,Agile sprint great
+S029,M001,AS001,94,A+,Java mastery shown
+S029,M007,AS013,89,A+,ML skills impressive
+S029,M007,AS033,92,A+,Deep learning excellent
+S030,M001,AS002,80,A,OOP concepts clear
+S030,M008,AS015,95,A+,Security analysis top notch
+S030,M008,AS035,93,A+,Pen testing exceptional
+S002,M001,AS002,10,F,-

@@ -1,4 +1,20 @@
-M001,Java Programming,Object Oriented Programming Concepts,AL001
-M002,Operating Systems,Linux and Kernel Architecture,AL001
-M003,Database Systems,SQL and NoSQL Design,AL002
-M004,Cloud Computing,AWS and Azure Fundamentals,AL002
+M002,Web Development,HTML CSS JavaScript React Angular,AL001
+M003,Database Systems,SQL NoSQL and database design,AL002
+M004,Cloud Computing,AWS Azure and GCP services,AL002
+M005,Data Structures,Arrays lists trees graphs algorithms,AL001
+M006,Software Engineering,SDLC methodologies agile scrum,AL003
+M007,Machine Learning,Neural networks deep learning AI,AL002
+M008,Cybersecurity,Network security cryptography ethics,AL003
+M009,Mobile Development,Android iOS cross-platform apps,AL001
+M010,Computer Networks,TCP/IP protocols network design,AL003
+M011,Operating Systems,Process management memory virtualization,AL004
+M012,Artificial Intelligence,Search algorithms knowledge representation,AL004
+M013,Computer Graphics,3D rendering animation visualization,AL005
+M014,Distributed Systems,Microservices containerization orchestration,AL004
+M015,Internet of Things,Sensors embedded systems connectivity,AL005
+M016,Big Data Analytics,Hadoop Spark data processing,AL002
+M017,DevOps Practices,CI/CD automation infrastructure code,AL003
+M018,Game Development,Unity Unreal game engines physics,AL005
+M019,Blockchain Technology,Cryptocurrency smart contracts DApps,AL004
+M020,Natural Language Processings,Text analysis sentiment chatbots,AL002
+M123,Software Programming,-,AL001

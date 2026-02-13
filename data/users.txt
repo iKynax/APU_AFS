@@ -1,11 +1,49 @@
-AL001,leader1,pass123,Prof. Sarah Connor,Female,sarah@apu.edu.my,0129876543,45,AcademicLeader,NONE
-AL002,leader2,pass123,Dr. Alan Turing,Male,alan@apu.edu.my,0198887777,50,AcademicLeader,NONE
-L001,lect1,pass123,Mr. James Gosling,Male,james@apu.edu.my,0111111111,45,Lecturer,M001
-L002,lect2,pass123,Ms. Grace Hopper,Female,grace@apu.edu.my,0112223333,39,Lecturer,M003
-L003,lect3,pass123,Dr. Linus Torvalds,Male,linus@apu.edu.my,0114445555,42,Lecturer,M002
-S001,student1,pass123,Jason Lim,Male,TP060123@mail.apu.edu.my,0191112222,21,Student,CL001;CL003
-S002,student2,pass123,Fatima Ali,Female,TP060124@mail.apu.edu.my,0193334444,20,Student,CL001;CL003;CL004
-S004,student4,pass123,Emily Chen,Female,TP060126@mail.apu.edu.my,0197778888,21,Student,CL001;CL004
-A002,admin2,adada,adad,Male,admin123@gmail.com,0103331212,22,Administrator,NONE
-S003,student3,a,Kenji Sato,Male,TP060154@@@@@,0195556666,22,Student,CL002;CL004
-A001,admin,pass123,System Administrator,Male,admin@apu.edu.my,0123456789,35,Administrator,NONE
+AL001,leader,pass123,Prof. Leader,Female,leader@apu.edu.my,0129876543,45,AcademicLeader,NONE
+A002,admin2,pass456,Sarah Wilson,Female,sarah@apu.edu.my,0124567890,32,Administrator,NONE
+AL002,Leader2,Leader2,Leader Twos,Male,leader2@gmail.com,0102223334,42,AcademicLeader,NONE
+AL003,leader3,pass789,Dr. Amanda Lee,Female,amanda@apu.edu.my,0125678901,48,AcademicLeader,NONE
+A003,admin3,pass789,Robert Chen,Male,robert@apu.edu.my,0126789012,40,Administrator,NONE
+A004,admin4,pass321,Linda Tan,Female,linda@apu.edu.my,0127890123,28,Administrator,NONE
+AL004,leader4,pass111,Prof. David Kumar,Male,kumar@apu.edu.my,0128901234,55,AcademicLeader,NONE
+AL005,leader5,pass222,Dr. Rachel Ong,Female,rachel@apu.edu.my,0129012345,50,AcademicLeader,NONE
+S001,student,pass123,John Doe,Male,john@student.apu.edu.my,0199999999,21,Student,CL001;CL002;CL003;CL011;CL004;CL014;CL006
+S002,student2,pass234,Emily Chen,Female,emily@student.apu.edu.my,0198888888,20,Student,CL001;CL002
+S003,student3,pass345,Michael Tan,Male,michael@student.apu.edu.my,0197777777,22,Student,CL002;CL003
+S004,student4,pass456,Jessica Wong,Female,jessica@student.apu.edu.my,0196666666,19,Student,CL001;CL004
+S005,student5,pass567,David Lim,Male,david@student.apu.edu.my,0195555555,23,Student,CL003;CL004
+S006,student6,pass678,Sarah Ng,Female,sarah.ng@student.apu.edu.my,0194444444,20,Student,CL001;CL002
+S007,student7,pass789,Kevin Lee,Male,kevin@student.apu.edu.my,0193333333,21,Student,CL002;CL004
+S008,student8,pass890,Lisa Tan,Female,lisa@student.apu.edu.my,0192222222,22,Student,CL001;CL003
+S009,student9,pass901,Ryan Ong,Male,ryan@student.apu.edu.my,0191111111,20,Student,CL003;CL004
+S010,student10,pass012,Amy Yap,Female,amy@student.apu.edu.my,0190000000,21,Student,CL002;CL004
+S011,student11,pass111,Brandon Chow,Male,brandon@student.apu.edu.my,0189999999,22,Student,CL005;CL006
+S012,student12,pass222,Crystal Lau,Female,crystal@student.apu.edu.my,0188888888,20,Student,CL005;CL007
+S013,student13,pass333,Daniel Foo,Male,daniel@student.apu.edu.my,0187777777,21,Student,CL006;CL008
+S014,student14,pass444,Elena Sim,Female,elena@student.apu.edu.my,0186666666,19,Student,CL007;CL009
+S015,student15,pass555,Frank Goh,Male,frank@student.apu.edu.my,0185555555,23,Student,CL008;CL010
+S016,student16,pass666,Grace Yong,Female,grace@student.apu.edu.my,0184444444,20,Student,CL005;CL009
+S017,student17,pass777,Henry Teo,Male,henry@student.apu.edu.my,0183333333,21,Student,CL006;CL010
+S018,student18,pass888,Ivy Chua,Female,ivy@student.apu.edu.my,0182222222,22,Student,CL007;CL008
+S019,student19,pass999,Jack Koh,Male,jack@student.apu.edu.my,0181111111,20,Student,CL009;CL010
+S020,student20,pass000,Karen Pang,Female,karen@student.apu.edu.my,0180000000,21,Student,CL005;CL010
+S021,student21,passabc,Leo Ang,Male,leo@student.apu.edu.my,0179999999,22,Student,CL001;CL005
+S022,student22,passdef,Mia Soh,Female,mia@student.apu.edu.my,0178888888,20,Student,CL002;CL006
+S023,student23,passghi,Nathan Ho,Male,nathan@student.apu.edu.my,0177777777,21,Student,CL003;CL007
+S024,student24,passjkl,Olivia Tay,Female,olivia@student.apu.edu.my,0176666666,19,Student,CL004;CL008
+S025,student25,passmno,Peter Quek,Male,peter@student.apu.edu.my,0175555555,23,Student,CL001;CL009
+S026,student26,passpqr,Quinn Seah,Female,quinn@student.apu.edu.my,0174444444,20,Student,CL002;CL010
+S027,student27,passstu,Richard Wee,Male,richard@student.apu.edu.my,0173333333,21,Student,CL003;CL005
+S028,student28,passvwx,Sandra Yeo,Female,sandra@student.apu.edu.my,0172222222,22,Student,CL004;CL006
+S029,student29,passyz1,Thomas Gan,Male,thomas@student.apu.edu.my,0171111111,20,Student,CL001;CL007
+S030,student30,pass234,Uma Raj,Female,uma@student.apu.edu.my,0170000000,21,Student,CL002;CL008
+L001,lecturer,pass123,Dr. Smith,Male,smith@apu.edu.my,0111111111,45,Lecturer,M001
+L002,lecturer2,pass234,Dr. Jennifer Tan,Female,jennifer@apu.edu.my,0112222222,38,Lecturer,M002
+L003,lecturer3,pass345,Prof. Ahmad Hassan,Male,ahmad@apu.edu.my,0113333333,52,Lecturer,M003
+L004,lecturer4,pass456,Dr. Michelle Lim,Female,michelle@apu.edu.my,0114444444,41,Lecturer,M004
+L005,lecturer5,pass567,Dr. James Wong,Male,james@apu.edu.my,0115555555,36,Lecturer,M005
+L006,lecturer6,pass678,Dr. Susan Lee,Female,susan@apu.edu.my,0116666666,44,Lecturer,M006
+L007,lecturer7,pass789,Prof. William Tan,Male,william@apu.edu.my,0117777777,58,Lecturer,NONE
+L008,lecturer8,pass890,Dr. Nancy Chia,Female,nancy@apu.edu.my,0118888888,39,Lecturer,M008
+L009,lecturer9,pass901,Dr. Charles Ng,Male,charles@apu.edu.my,0119999999,47,Lecturer,M009
+L010,lecturer10,pass012,Dr. Angela Loh,Female,angela@apu.edu.my,0110000000,35,Lecturer,M010
+A001,admin,pass123,Admin Name,Male,admin@apu.edu.my,0123456789,35,Administrator,NONE

@@ -1,7 +1,50 @@
-AS001,M001,Java Quiz 1,Quiz,10,L001
-AS002,M001,OOP Mini Project,Project,40,L001
-AS003,M001,Java Final Exam,Final Exam,50,L001
-AS004,M003,SQL Lab Test,Quiz,20,L002
-AS005,M003,Database Design Project,Assignment,40,L002
-AS006,M002,OS Kernel Assignment,Assignment,30,L003
-AS007,M002,OS Final Exam,Final Exam,70,L003
+AS002,M001,Java Assignment 1,Assignment,40,L001
+AS003,M002,Web Project,Project,50,L002
+AS004,M003,SQL Test,Quiz,20,L003
+AS005,M003,Database Quiz,Quiz,30,L003
+AS006,M003,Database Assignment,Assignment,50,L003
+AS007,M004,Cloud Architecture Project,Project,60,L004
+AS008,M004,AWS Quiz,Quiz,20,L004
+AS009,M005,Data Structures Midterm,Final Exam,40,L005
+AS010,M005,Algorithm Assignment,Assignment,30,L005
+AS011,M006,Software Design Project,Project,50,L006
+AS012,M006,SDLC Quiz,Quiz,25,L006
+AS013,M007,ML Model Assignment,Assignment,45,L007
+AS014,M007,Neural Network Quiz,Quiz,25,L007
+AS015,M008,Security Assessment,Assignment,40,L008
+AS016,M001,Java Final Exam,Final Exam,50,L001
+AS017,M002,Web Development Final,Final Exam,50,L002
+AS018,M009,Mobile App Project,Project,60,L009
+AS019,M010,Network Design Assignment,Assignment,40,L010
+AS020,M010,Networking Quiz,Quiz,20,L010
+AS021,M001,Java Quiz 2,Quiz,15,L001
+AS022,M001,OOP Design Patterns,Assignment,35,L001
+AS023,M002,Frontend Framework Project,Project,45,L002
+AS024,M002,CSS Animation Quiz,Quiz,15,L002
+AS025,M003,Database Normalization,Assignment,40,L003
+AS026,M003,NoSQL Implementation,Project,50,L003
+AS027,M004,Azure Deployment,Assignment,35,L004
+AS028,M004,Cloud Security Quiz,Quiz,25,L004
+AS029,M005,Tree Traversal Quiz,Quiz,20,L005
+AS030,M005,Graph Algorithm Project,Project,50,L005
+AS031,M006,Agile Sprint Project,Project,55,L006
+AS032,M006,Requirements Analysis,Assignment,30,L006
+AS033,M007,Deep Learning Project,Project,60,L007
+AS034,M007,CNN Implementation,Assignment,40,L007
+AS035,M008,Penetration Testing,Assignment,50,L008
+AS036,M008,Cryptography Quiz,Quiz,20,L008
+AS037,M009,iOS Development Project,Project,55,L009
+AS038,M009,Cross-platform Quiz,Quiz,15,L009
+AS039,M010,Router Configuration,Assignment,35,L010
+AS040,M010,Network Security Quiz,Quiz,25,L010
+AS041,M011,Process Scheduling,Assignment,40,L001
+AS042,M011,Memory Management Quiz,Quiz,20,L001
+AS043,M012,AI Search Algorithms,Assignment,45,L007
+AS044,M012,Knowledge Representation,Quiz,25,L007
+AS045,M013,3D Modeling Project,Project,60,L002
+AS046,M013,Rendering Quiz,Quiz,20,L002
+AS047,M014,Microservices Architecture,Project,55,L004
+AS048,M014,Container Orchestration,Assignment,35,L004
+AS049,M015,IoT Sensor Project,Project,50,L010
+AS050,M015,Embedded Systems Quiz,Quiz,20,L010
+AS051,M001,Java Quiz 2 ,Quiz,90,L001

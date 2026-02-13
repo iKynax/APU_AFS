@@ -1,9 +1,59 @@
-L001,S001,U TRASH BUDDY,u trash too man
-L002,S001,hi sir
-L001,S001,how sir,i dont know man
-L001,S001,rahh,yo what
-L001,S001,rahhh sir,no man
-L001,S001,Sir regarding the Java Interface class I was confused about multiple inheritance.,Java interfaces allow multiple implementation unlike classes abstracting the complexity.
-L001,S002,Can I get an extension on the project assignment?,Please bring your medical certificate to the office.
-L002,S001,Ms Grace is normalization covered in the exam?,Yes up to 3NF.
-L003,S003,Sir I cannot compile my Linux kernel.,-
+L001,S001,Great work on Java assignment,Keep up the excellent effort
+L001,S002,Good progress this semester,Continue practicing OOP concepts
+L002,S001,Nice web project design,Consider improving responsiveness
+L002,S002,Well structured HTML code,Add more CSS styling
+L003,S003,SQL queries need improvement,Review join operations
+L003,S004,Excellent database design,Very normalized schema
+L004,S005,Good cloud architecture,Consider cost optimization
+L004,S006,AWS implementation looks solid,Add more documentation
+L005,S007,Algorithm efficiency improved,Focus on time complexity
+L005,S008,Data structures well understood,Practice more tree traversals
+L001,S003,Java basics need work,Attend extra tutorial sessions
+L002,S004,Creative web design approach,Good use of JavaScript
+L003,S005,Database normalization excellent,Well done on ER diagrams
+L004,S007,Cloud security well implemented,Add monitoring features
+L005,S009,Strong grasp of algorithms,Consider edge cases more
+L006,S006,Software design looks professional,Great UML diagrams
+L006,S013,Agile methodology well applied,Good sprint planning
+L007,S007,ML model accuracy impressive,Try hyperparameter tuning
+L007,S012,Neural network architecture solid,Consider dropout layers
+L008,S008,Security assessment thorough,Good vulnerability analysis
+L008,S014,Penetration testing well done,Document all findings
+L009,S009,Mobile UI is intuitive,Add more accessibility features
+L009,S019,iOS app runs smoothly,Consider memory optimization
+L010,S010,Network topology well designed,Add redundancy planning
+L010,S015,Router configuration correct,Document all settings
+L001,S011,Java fundamentals improving,Keep practicing daily
+L001,S021,Design patterns mastered,Excellent singleton usage
+L001,S026,OOP concepts clear,Good encapsulation practice
+L001,S029,Java skills outstanding,Consider advanced topics
+L002,S013,Web project creative,Responsive design good
+L002,S022,Frontend framework expertise,React skills impressive
+L002,S027,CSS animations smooth,Good performance optimization
+L003,S015,SQL queries optimized,Good indexing strategy
+L003,S016,Database design needs work,Review normalization rules
+L003,S017,NoSQL understanding good,Try more complex queries
+L003,S018,Assignment well structured,Excellent ERD design
+L003,S025,Query performance improved,Good use of explain plans
+L003,S028,Database concepts clear,Practice more joins
+L004,S019,Cloud deployment excellent,Good use of auto-scaling
+L004,S020,AWS fundamentals solid,Try multi-region setup
+L004,S027,Azure skills developing,Good resource management
+L005,S011,Data structures understood,Practice more problems
+L005,S020,Algorithm analysis good,Big-O notation correct
+L005,S025,Tree traversal mastered,Try balanced trees next
+L005,S027,Graph algorithms solid,Consider shortest path variants
+L006,S016,SDLC phases understood,Apply to real projects
+L006,S017,Agile sprint went well,Good daily standups
+L006,S028,Software design impressive,Professional documentation
+L007,S014,ML project innovative,Consider ensemble methods
+L007,S018,Neural network trains well,Monitor overfitting
+L007,S029,Deep learning skills strong,Try transfer learning
+L008,S030,Security analysis excellent,Professional pen test report
+L009,S016,Mobile app functional,Improve UI transitions
+L009,S023,Cross-platform skills good,Test on multiple devices
+L010,S017,Router config acceptable,Add VLAN configuration
+L010,S024,Network security good,Implement firewall rules
+L001,S001,Nees Some Improvement,Okay I will improve
+L001,S001,Hope you the best!!!,!
+L001,S001,Good Job!
