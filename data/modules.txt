@@ -1,4 +1,4 @@
-M001,Java Programming,Advanced OOP concepts,AL001
-M002,Web Development,HTML CSS JS React,AL001
-M003,Database Systems,SQL and NoSQL,AL002
-M004,Cloud Computing,AWS and Azure services,AL002
+M001,Java Programming,Object Oriented Programming Concepts,AL001
+M002,Operating Systems,Linux and Kernel Architecture,AL001
+M003,Database Systems,SQL and NoSQL Design,AL002
+M004,Cloud Computing,AWS and Azure Fundamentals,AL002

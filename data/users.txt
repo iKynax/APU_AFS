@@ -1,14 +1,11 @@
-A001,admin,pass123,Admin Name,Male,admin@apu.edu.my,0123456789,35,Administrator,NONE
-AL001,leader,pass123,Prof. Leader,Female,leader@apu.edu.my,0129876543,45,AcademicLeader,NONE
-A001,admin,pass123,Admin Name,Male,admin@apu.edu.my,0123456789,35,Administrator,NONE
-AL001,leader,pass123,Prof. Leader,Female,leader@apu.edu.my,0129876543,45,AcademicLeader,NONE
-A4651,lol,lol,lol,Male,lol,lol,67,Administrator,NONE
-S001,student,pass123,John Doe22,Male,john@student.apu.edu.my,0199999999,21,Student,CL001;CL002;CL003
-A6173,12312,123,123,Male,123,123,123,Administrator,NONE
-L001,lecturer,pass123,Dr. Smith,Male,smith@apu.edu.my,0111111111,45,Lecturer,M003
-A6174,leaders,pass123,leader,Male,lol@gmail.com,0103334444,17,Administrator,NONE
-L002,LEct2,123123,Lect2,Female,lect2@gmail.com,0102223333,22,Lecturer,NONE
-AL002,Leader2,Leader2,Leader Twos,Male,leader2@gmail.com,0102223334,19,AcademicLeader,NONE
-S4164,student,pass123,student 1,Male,student@gmail.com,01022211333,20,Student,NONE
-S2869,student1,pass123,adadad,Male,adadad@gmail.com,01023312222,19,Student,CL001
-S8847,student3,pass123,student three,Male,student3@gmail.com,0102223413,21,Student,NONE
+AL001,leader1,pass123,Prof. Sarah Connor,Female,sarah@apu.edu.my,0129876543,45,AcademicLeader,NONE
+AL002,leader2,pass123,Dr. Alan Turing,Male,alan@apu.edu.my,0198887777,50,AcademicLeader,NONE
+L001,lect1,pass123,Mr. James Gosling,Male,james@apu.edu.my,0111111111,45,Lecturer,M001
+L002,lect2,pass123,Ms. Grace Hopper,Female,grace@apu.edu.my,0112223333,39,Lecturer,M003
+L003,lect3,pass123,Dr. Linus Torvalds,Male,linus@apu.edu.my,0114445555,42,Lecturer,M002
+S001,student1,pass123,Jason Lim,Male,TP060123@mail.apu.edu.my,0191112222,21,Student,CL001;CL003
+S002,student2,pass123,Fatima Ali,Female,TP060124@mail.apu.edu.my,0193334444,20,Student,CL001;CL003;CL004
+S004,student4,pass123,Emily Chen,Female,TP060126@mail.apu.edu.my,0197778888,21,Student,CL001;CL004
+A002,admin2,adada,adad,Male,admin123@gmail.com,0103331212,22,Administrator,NONE
+S003,student3,a,Kenji Sato,Male,TP060154@@@@@,0195556666,22,Student,CL002;CL004
+A001,admin,pass123,System Administrator,Male,admin@apu.edu.my,0123456789,35,Administrator,NONE
