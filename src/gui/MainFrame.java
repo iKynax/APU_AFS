@@ -405,7 +405,7 @@ public class MainFrame extends JFrame {
                 return;
             }
 
-            // 2. Comma Check (CSVs don't like commas)
+            // 2. Comma Check
             if ((user + pass + name + email + phone).contains(",")) {
                 JOptionPane.showMessageDialog(this, "Fields cannot contain commas (,).", "Validation Error", JOptionPane.ERROR_MESSAGE);
                 return;
@@ -463,6 +463,12 @@ public class MainFrame extends JFrame {
                     return;
                 }
             }
+
+						// 7. Name Validation (Letters, Spaces, '.', '-', '\'')
+						if (!name.matches("^[a-zA-Z .'-]+$")) {
+							JOptionPane.showMessageDialog(this, "Name contains invalid characters (Allowed: Letters, spaces, '.', '-', ''').", "Validation Error", JOptionPane.ERROR_MESSAGE);
+							return;
+						}
 
             // Generate ID Logic
             String prefix = role.substring(0, 1).toUpperCase();

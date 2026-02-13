@@ -1,15 +1,15 @@
 package model;
 
 public abstract class User {
-    protected String id;
-    protected String username;
-    protected String password;
-    protected String name;
-    protected String gender;
-    protected String email;
-    protected String phone;
-    protected int age;
-    protected String role;
+    private String id;
+    private String username;
+    private String password;
+    private String name;
+    private String gender;
+    private String email;
+    private String phone;
+    private int age;
+    private String role;
 
     public User(String id, String username, String password, String name, String gender, String email, String phone, int age, String role) {
         this.id = id;

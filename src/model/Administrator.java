@@ -8,7 +8,7 @@ public class Administrator extends User {
 
     @Override
     public String toString() {
-        return id + "," + username + "," + password + "," + name + "," + gender + "," + email + "," + phone + "," + age + "," + role;
+        return getId() + "," + getUsername() + "," + getPassword() + "," + getName() + "," + getGender() + "," + getEmail() + "," + getPhone() + "," + getAge() + "," + getRole();
     }
 
     public static Administrator fromCSV(String csvLine) {
